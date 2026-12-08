@@ -1,0 +1,6 @@
+{
+  "name": "Chromatica — The Color Intelligence Studio",
+  "description": "An integrated color intelligence studio featuring digital spectral mixing, Kubelka-Munk pigment formulation, 3D harmony exploration, AI palette generation, neural object recoloring, and a curated color library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

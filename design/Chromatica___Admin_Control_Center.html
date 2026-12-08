@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatica — Master Admin Control Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72261bbc44f4716c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#050505',
+        'dark-navy': '#090D18',
+        'electric-violet': '#8B5CF6',
+        'cyan': '#22D3EE',
+        'magenta': '#EC4899',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F4F6',
+        'surface': '#050505',
+        'on-surface': '#F3F4F6',
+        'surface-elevated': '#090D18',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-glass': '#171B27',
+        'on-surface-glass': '#DFE2F2',
+        'surface-muted': '#2C303C',
+        'on-surface-muted': '#C3C6D6',
+        'primary': '#6D3BD7',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#8B5CF6',
+        'on-primary-glow': '#050505',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'tertiary': '#EC4899',
+        'on-tertiary': '#050505',
+        'outline': '#434653',
+        'outline-subtle': '#2C303C',
+        'text-secondary': '#A7ABBA',
+        'text-muted': '#8D909F',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#FF5449',
+        'on-error': '#050505',
+        'violet-10': '#23005C',
+        'violet-20': '#3C0091',
+        'violet-30': '#5516BE',
+        'violet-80': '#D0BCFF',
+        'violet-90': '#E9DDFF',
+        'cyan-10': '#001F25',
+        'cyan-20': '#00363E',
+        'cyan-80': '#2FD9F4',
+        'cyan-90': '#A2EEFF',
+        'magenta-10': '#3E0022',
+        'magenta-20': '#640039',
+        'magenta-80': '#FFB0CD',
+        'navy-10': '#171B27',
+        'navy-20': '#2C303C',
+        'navy-30': '#434653',
+        'navy-70': '#A7ABBA',
+        'navy-80': '#C3C6D6',
+        'navy-90': '#DFE2F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '20px',
+        'section': '32px',
+        'stage-gap': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'editorial': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'editorial-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'panel-enter': '260ms',
+        'panel-exit': '180ms',
+        'spectral-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'spectral-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'spectral-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400..600;1,400..600&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet/30 selection:text-pure-white" style="background-image: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14), transparent 40%), radial-gradient(circle at 88% 15%, rgba(34, 211, 238, 0.10), transparent 38%);">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- A. LEFT SIDEBAR (PERSISTENT ENTERPRISE NAVIGATION) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-72 shrink-0 flex-col bg-surface-elevated/85 backdrop-blur-2xl border-r border-pure-white/10 min-h-screen">
+      <!-- Brand Header -->
+      <div class="px-gutter-lg py-gutter-md border-b border-pure-white/10 flex items-center justify-between">
+        <a href="../chromatica-home/ChromaticaHome.html" class="flex items-center gap-gutter-sm">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="adm-b1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient>
+              <linearGradient id="adm-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"></stop><stop offset="100%" stop-color="#EC4899"></stop></linearGradient>
+              <linearGradient id="adm-b3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#EC4899"></stop><stop offset="100%" stop-color="#F97316"></stop></linearGradient>
+              <linearGradient id="adm-b4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F97316"></stop><stop offset="100%" stop-color="#FBBF24"></stop></linearGradient>
+              <linearGradient id="adm-b5" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#14B8A6"></stop><stop offset="100%" stop-color="#22D3EE"></stop></linearGradient>
+              <linearGradient id="adm-b6" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient>
+              <radialGradient id="adm-hex" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="60%" stop-color="#E0F7FF"></stop><stop offset="100%" stop-color="#D0BCFF"></stop></radialGradient>
+              <clipPath id="adm-iris"><path d="M60,8 A52,52 0 1,1 59.99,8 Z M60,36 L79.5,47.5 L79.5,72.5 L60,84 L40.5,72.5 L40.5,47.5 Z" clip-rule="evenodd"></path></clipPath>
+            </defs>
+            <g clip-path="url(#adm-iris)">
+              <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#adm-b1)"></path>
+              <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#adm-b2)"></path>
+              <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#adm-b3)"></path>
+              <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#adm-b4)"></path>
+              <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#adm-b5)"></path>
+              <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#adm-b6)"></path>
+            </g>
+            <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#adm-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+          </svg>
+          <div>
+            <span class="font-headline text-title-md tracking-wide block leading-tight"><span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span></span>
+            <span class="font-label text-label-sm uppercase text-text-muted block">Admin Control</span>
+          </div>
+        </a>
+        <span class="px-2 py-0.5 rounded bg-primary/25 border border-electric-violet/40 font-mono text-mono-sm text-violet-80">Enterprise</span>
+      </div>
+
+      <!-- Sidebar Navigation Groups -->
+      <nav aria-label="Admin navigation" class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+        <!-- OVERVIEW -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">Overview</span>
+          <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-primary/25 border border-cyan/40 text-pure-white font-body text-body-md">
+            <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">dashboard</span>Dashboard Overview
+          </a>
+          <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>Analytics
+          </a>
+          <a href="#activity" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>Activity Center
+          </a>
+        </div>
+
+        <!-- COLOR MANAGEMENT -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">Color Management</span>
+          <a href="#colors" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>All Colors
+          </a>
+          <a href="#add-color" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>Add New Color
+          </a>
+          <a href="#color-categories" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>Categories, Tags &amp; Harmony
+          </a>
+        </div>
+
+        <!-- PALETTE & PIGMENT MANAGEMENT -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">Palettes &amp; Pigments</span>
+          <a href="#palettes" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_carousel</span>Palettes &amp; Collections
+          </a>
+          <a href="#pigments" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>Pigment Library &amp; Recipes
+          </a>
+        </div>
+
+        <!-- AI MANAGEMENT -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-cyan">AI Management</span>
+          <a href="../admin-ai-management/AdminAIManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-pure-white hover:bg-surface-glass/60 font-body text-body-md">
+            <span class="material-symbols-outlined text-electric-violet text-[18px]" aria-hidden="true">neurology</span>AI Control Center
+          </a>
+          <a href="../admin-ai-management/AdminAIManagement.html#providers" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>Providers &amp; API Keys
+          </a>
+          <a href="../admin-ai-management/AdminAIManagement.html#models" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>Models, Prompts &amp; Logs
+          </a>
+        </div>
+
+        <!-- CONTENT & USER MANAGEMENT -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">CMS &amp; Users</span>
+          <a href="#cms" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">web</span>Homepage, Pages &amp; Media
+          </a>
+          <a href="#users" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>Users, Roles &amp; Permissions
+          </a>
+        </div>
+
+        <!-- SYSTEM MANAGEMENT -->
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">System Management</span>
+          <a href="#settings" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>General, Branding &amp; Theme
+          </a>
+          <a href="#security" class="proto-nav flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>Security, Backups &amp; Audit
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- B. TOP HEADER -->
+      <header class="sticky top-0 z-40 bg-deep-black/80 backdrop-blur-2xl border-b border-pure-white/10 px-gutter-lg md:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle admin navigation" class="lg:hidden p-gutter-xs rounded bg-surface-glass border border-pure-white/15 text-pure-white">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <span class="font-label text-label-sm uppercase text-cyan block">Chromatica Admin / Overview</span>
+            <h1 class="font-headline text-title-lg text-pure-white">Master Control Center</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-deep-black/80 border border-outline-subtle">
+            <span class="material-symbols-outlined text-text-muted text-[16px]" aria-hidden="true">search</span>
+            <input type="search" placeholder="Global admin search..." class="bg-transparent border-0 text-body-md text-pure-white placeholder:text-text-muted focus:ring-0 p-0 w-44">
+          </div>
+
+          <span class="hidden md:inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-warning/15 border border-warning/35 font-mono text-mono-sm text-warning">
+            <span class="w-2 h-2 rounded-full bg-warning"></span>Prototype · Sample Data
+          </span>
+
+          <button id="quick-create-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded text-on-primary shadow-[0_0_18px_rgba(139,92,246,0.35)]" style="background: linear-gradient(135deg, #6D3BD7 0%, #B4136D 100%);">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-sm uppercase">Quick Create</span>
+          </button>
+
+          <button type="button" aria-label="Notifications" class="proto-nav p-1.5 rounded-full bg-surface-glass border border-pure-white/12 text-text-secondary hover:text-pure-white">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-xs pl-1 pr-gutter-sm py-1 rounded-full bg-surface-glass border border-pure-white/12">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</span>
+            <span class="hidden sm:inline font-body text-body-md text-pure-white">Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- PROTOTYPE & DATE FILTER BAR -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 px-panel-pad py-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-pure-white">Enterprise Telemetry &amp; Operations</span>
+            <span class="font-body text-body-md text-text-secondary">Demonstration figures below represent sample prototype state—connect backend APIs for live telemetry.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <select aria-label="Date range" class="rounded bg-deep-black/80 border border-outline-subtle font-body text-body-md text-pure-white px-gutter-sm py-1.5">
+              <option>Last 30 Days (Sample)</option>
+              <option>Last 7 Days (Sample)</option>
+              <option>Quarter to Date (Sample)</option>
+            </select>
+            <button type="button" class="proto-nav px-gutter-md py-1.5 rounded bg-cyan/15 border border-cyan/40 font-label text-label-sm uppercase text-cyan">Export Report</button>
+          </div>
+        </section>
+
+        <!-- 10 STATISTIC CARDS -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Total Colors</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">2,480</span>
+            <span class="font-mono text-mono-sm text-cyan">Sample Library</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Total Palettes</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">642</span>
+            <span class="font-mono text-mono-sm text-cyan">Sample Sets</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Total Pigments</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">128</span>
+            <span class="font-mono text-mono-sm text-text-muted">Verified + Sim</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Collections</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">24</span>
+            <span class="font-mono text-mono-sm text-text-muted">10 Curated</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Gallery Assets</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">394</span>
+            <span class="font-mono text-mono-sm text-text-muted">Media Store</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Registered Users</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">4,120</span>
+            <span class="font-mono text-mono-sm text-text-muted">Sample Count</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Active Users</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">812</span>
+            <span class="font-mono text-mono-sm text-success">Sample 24h</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">AI Requests</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">18.4K</span>
+            <span class="font-mono text-mono-sm text-violet-80">Simulated</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">AI Success Rate</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">98.4%</span>
+            <span class="font-mono text-mono-sm text-text-muted">Sample Metric</span>
+          </div>
+          <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-text-secondary">API Consumption</span>
+            <span class="font-headline text-headline-md text-pure-white tabular-nums">$342.10</span>
+            <span class="font-mono text-mono-sm text-text-muted">Est. Monthly</span>
+          </div>
+        </section>
+
+        <!-- ANALYTICS CHARTS -->
+        <section id="analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-pure-white">AI Request Volume &amp; Creation Trends (Sample)</span>
+              <span class="font-mono text-mono-sm text-cyan">30-Day Curve</span>
+            </div>
+            <svg viewBox="0 0 600 180" class="w-full h-44" aria-label="Sample analytics trend chart">
+              <defs>
+                <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="90" x2="600" y2="90" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="140" x2="600" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"></line>
+              <path d="M0,145 C80,130 140,115 210,100 C280,85 350,95 420,62 C490,32 540,42 600,24 L600,180 L0,180 Z" fill="url(#chart-fill)"></path>
+              <path d="M0,145 C80,130 140,115 210,100 C280,85 350,95 420,62 C490,32 540,42 600,24" fill="none" stroke="#22D3EE" stroke-width="2.5"></path>
+              <path d="M0,160 C90,150 160,138 240,124 C320,110 400,112 480,84 C530,68 570,74 600,58" fill="none" stroke="#8B5CF6" stroke-width="2"></path>
+            </svg>
+            <div class="flex flex-wrap gap-gutter-lg font-mono text-mono-sm text-text-secondary">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan"></span>AI Requests (Sample)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-electric-violet"></span>Color &amp; Palette Creations (Sample)</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-pure-white">Feature Usage &amp; Provider Status</span>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-mono-sm"><span class="text-pure-white">AI Color Generator</span><span class="text-cyan tabular-nums">42%</span></div>
+                <div class="h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-cyan" style="width: 42%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-mono-sm"><span class="text-pure-white">AI Color Application</span><span class="text-electric-violet tabular-nums">28%</span></div>
+                <div class="h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-electric-violet" style="width: 28%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-mono-sm"><span class="text-pure-white">Pigment &amp; Digital Mixing</span><span class="text-magenta tabular-nums">19%</span></div>
+                <div class="h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-magenta" style="width: 19%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-mono text-mono-sm"><span class="text-pure-white">Color Harmony &amp; Library</span><span class="text-text-secondary tabular-nums">11%</span></div>
+                <div class="h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-navy-70" style="width: 11%;"></div></div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-text-muted">Provider Connection Status (Backend Required)</span>
+              <div class="flex items-center justify-between font-mono text-mono-sm">
+                <span class="text-pure-white">OpenAI / Gemini / Claude</span>
+                <span class="px-2 py-0.5 rounded bg-warning/15 text-warning">Not Connected</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD WIDGETS: POPULAR COLORS, PALETTES, USERS & AUDIT -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-6 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-pure-white">Popular Colors &amp; Recently Added (Sample)</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded shrink-0" style="background-color: #8B5CF6;"></span>
+                <div><p class="font-title text-title-md text-pure-white">Electric Violet</p><p class="font-mono text-mono-sm text-cyan">#8B5CF6</p></div>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded shrink-0" style="background-color: #22D3EE;"></span>
+                <div><p class="font-title text-title-md text-pure-white">Abyssal Cyan</p><p class="font-mono text-mono-sm text-cyan">#22D3EE</p></div>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded shrink-0" style="background-color: #EC4899;"></span>
+                <div><p class="font-title text-title-md text-pure-white">Laser Magenta</p><p class="font-mono text-mono-sm text-cyan">#EC4899</p></div>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded shrink-0" style="background-color: #10B981;"></span>
+                <div><p class="font-title text-title-md text-pure-white">Viridian Mineral</p><p class="font-mono text-mono-sm text-cyan">#10B981</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-pure-white">Latest Administrative Actions (Sample Audit)</span>
+            <div class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-glass/50 border border-pure-white/10">
+                <span class="text-pure-white">Elena V. · Updated Homepage Hero</span>
+                <span class="text-text-muted">12m ago</span>
+              </div>
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-glass/50 border border-pure-white/10">
+                <span class="text-pure-white">Marcus K. · Published Pigment #PB29</span>
+                <span class="text-text-muted">48m ago</span>
+              </div>
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-glass/50 border border-pure-white/10">
+                <span class="text-pure-white">System · Scheduled Backup Check</span>
+                <span class="text-text-muted">2h ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Prototype Toast -->
+    <div id="adm-toast" class="fixed bottom-gutter-lg right-gutter-lg z-50 hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-deep-black/90 backdrop-blur-xl border border-cyan/50 shadow-[0_12px_32px_rgba(0,0,0,0.8)]">
+      <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">info</span>
+      <span id="adm-toast-text" class="font-body text-body-md text-pure-white">UI prototype action.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('adm-toast');
+      var toastText = document.getElementById('adm-toast-text');
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__admTimer);
+        window.__admTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+      document.querySelectorAll('.proto-nav, #quick-create-btn').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          showToast('UI Prototype module — connect backend API to enable live CRUD.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

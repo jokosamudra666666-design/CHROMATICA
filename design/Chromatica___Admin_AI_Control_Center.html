@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatica — Admin AI Control Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72261bbc44f4716c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#050505',
+        'dark-navy': '#090D18',
+        'electric-violet': '#8B5CF6',
+        'cyan': '#22D3EE',
+        'magenta': '#EC4899',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F4F6',
+        'surface': '#050505',
+        'on-surface': '#F3F4F6',
+        'surface-elevated': '#090D18',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-glass': '#171B27',
+        'on-surface-glass': '#DFE2F2',
+        'surface-muted': '#2C303C',
+        'on-surface-muted': '#C3C6D6',
+        'primary': '#6D3BD7',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#8B5CF6',
+        'on-primary-glow': '#050505',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'tertiary': '#EC4899',
+        'on-tertiary': '#050505',
+        'outline': '#434653',
+        'outline-subtle': '#2C303C',
+        'text-secondary': '#A7ABBA',
+        'text-muted': '#8D909F',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#FF5449',
+        'on-error': '#050505',
+        'violet-10': '#23005C',
+        'violet-20': '#3C0091',
+        'violet-30': '#5516BE',
+        'violet-80': '#D0BCFF',
+        'violet-90': '#E9DDFF',
+        'cyan-10': '#001F25',
+        'cyan-20': '#00363E',
+        'cyan-80': '#2FD9F4',
+        'cyan-90': '#A2EEFF',
+        'magenta-10': '#3E0022',
+        'magenta-20': '#640039',
+        'magenta-80': '#FFB0CD',
+        'navy-10': '#171B27',
+        'navy-20': '#2C303C',
+        'navy-30': '#434653',
+        'navy-70': '#A7ABBA',
+        'navy-80': '#C3C6D6',
+        'navy-90': '#DFE2F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '20px',
+        'section': '32px',
+        'stage-gap': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'editorial': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'editorial-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'panel-enter': '260ms',
+        'panel-exit': '180ms',
+        'spectral-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'spectral-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'spectral-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400..600;1,400..600&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet/30 selection:text-pure-white" style="background-image: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14), transparent 40%), radial-gradient(circle at 88% 15%, rgba(34, 211, 238, 0.10), transparent 38%);">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- A. LEFT SIDEBAR (SHARED ADMIN SHELL) -->
+    <aside class="hidden lg:flex lg:w-72 shrink-0 flex-col bg-surface-elevated/85 backdrop-blur-2xl border-r border-pure-white/10 min-h-screen">
+      <div class="px-gutter-lg py-gutter-md border-b border-pure-white/10 flex items-center justify-between">
+        <a href="../chromatica-home/ChromaticaHome.html" class="flex items-center gap-gutter-sm">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="aiadm-b1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient>
+              <linearGradient id="aiadm-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"></stop><stop offset="100%" stop-color="#EC4899"></stop></linearGradient>
+              <linearGradient id="aiadm-b3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#EC4899"></stop><stop offset="100%" stop-color="#F97316"></stop></linearGradient>
+              <linearGradient id="aiadm-b4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F97316"></stop><stop offset="100%" stop-color="#FBBF24"></stop></linearGradient>
+              <linearGradient id="aiadm-b5" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#14B8A6"></stop><stop offset="100%" stop-color="#22D3EE"></stop></linearGradient>
+              <linearGradient id="aiadm-b6" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient>
+              <radialGradient id="aiadm-hex" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="60%" stop-color="#E0F7FF"></stop><stop offset="100%" stop-color="#D0BCFF"></stop></radialGradient>
+              <clipPath id="aiadm-iris"><path d="M60,8 A52,52 0 1,1 59.99,8 Z M60,36 L79.5,47.5 L79.5,72.5 L60,84 L40.5,72.5 L40.5,47.5 Z" clip-rule="evenodd"></path></clipPath>
+            </defs>
+            <g clip-path="url(#aiadm-iris)">
+              <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#aiadm-b1)"></path>
+              <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#aiadm-b2)"></path>
+              <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#aiadm-b3)"></path>
+              <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#aiadm-b4)"></path>
+              <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#aiadm-b5)"></path>
+              <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#aiadm-b6)"></path>
+            </g>
+            <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#aiadm-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+          </svg>
+          <div>
+            <span class="font-headline text-title-md tracking-wide block leading-tight"><span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span></span>
+            <span class="font-label text-label-sm uppercase text-text-muted block">Admin Control</span>
+          </div>
+        </a>
+        <span class="px-2 py-0.5 rounded bg-primary/25 border border-electric-violet/40 font-mono text-mono-sm text-violet-80">Enterprise</span>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-text-muted">Overview</span>
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>Dashboard Overview
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-gutter-sm font-label text-label-sm uppercase text-cyan">AI Management</span>
+          <a href="#providers" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-primary/25 border border-cyan/40 text-pure-white font-body text-body-md">
+            <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">neurology</span>AI Provider Management
+          </a>
+          <a href="#api-config" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>API Key Configuration
+          </a>
+          <a href="#models" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>AI Model Management
+          </a>
+          <a href="#features" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>AI Feature Assignment
+          </a>
+          <a href="#prompts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>Prompt Templates
+          </a>
+          <a href="#logs" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-text-secondary hover:text-pure-white hover:bg-surface-glass/50 font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>AI Usage, Billing &amp; Logs
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- B. TOP HEADER -->
+      <header class="sticky top-0 z-40 bg-deep-black/80 backdrop-blur-2xl border-b border-pure-white/10 px-gutter-lg md:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase text-cyan block">Chromatica Admin / AI Management</span>
+          <h1 class="font-headline text-title-lg text-pure-white">AI Intelligence Control Center</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-warning/15 border border-warning/35 font-mono text-mono-sm text-warning">
+            <span class="w-2 h-2 rounded-full bg-warning"></span>Backend Secret Storage Required
+          </span>
+          <div class="flex items-center gap-gutter-xs pl-1 pr-gutter-sm py-1 rounded-full bg-surface-glass border border-pure-white/12">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</span>
+            <span class="hidden sm:inline font-body text-body-md text-pure-white">Super Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- PROVIDER DASHBOARD -->
+        <section id="providers" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-pure-white">AI Provider Management</h2>
+              <p class="font-body text-body-md text-text-secondary">Configure external AI providers. Credentials are never stored in browser localStorage or exposed in frontend source.</p>
+            </div>
+            <button type="button" class="ai-proto-btn px-gutter-md py-1.5 rounded bg-cyan/15 border border-cyan/40 font-label text-label-sm uppercase text-cyan">Add Custom Endpoint</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <!-- OpenAI -->
+            <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">OpenAI</span>
+                <span class="px-2 py-0.5 rounded bg-warning/15 font-mono text-mono-sm text-warning">Not Connected</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary">Model: gpt-4o (Template)</p>
+              <p class="font-mono text-mono-sm text-text-muted tabular-nums">Requests: 0 · Errors: 0</p>
+              <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="ai-proto-btn py-1 rounded bg-primary/30 border border-electric-violet/40 font-label text-label-sm uppercase text-pure-white">Configure</button>
+                <button type="button" class="ai-proto-btn py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-cyan">Test</button>
+              </div>
+            </div>
+
+            <!-- Google Gemini -->
+            <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Google Gemini</span>
+                <span class="px-2 py-0.5 rounded bg-warning/15 font-mono text-mono-sm text-warning">Not Connected</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary">Model: gemini-2.5-pro (Template)</p>
+              <p class="font-mono text-mono-sm text-text-muted tabular-nums">Requests: 0 · Errors: 0</p>
+              <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="ai-proto-btn py-1 rounded bg-primary/30 border border-electric-violet/40 font-label text-label-sm uppercase text-pure-white">Configure</button>
+                <button type="button" class="ai-proto-btn py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-cyan">Test</button>
+              </div>
+            </div>
+
+            <!-- Anthropic Claude -->
+            <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Anthropic Claude</span>
+                <span class="px-2 py-0.5 rounded bg-warning/15 font-mono text-mono-sm text-warning">Not Connected</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary">Model: claude-3-7-sonnet</p>
+              <p class="font-mono text-mono-sm text-text-muted tabular-nums">Requests: 0 · Errors: 0</p>
+              <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="ai-proto-btn py-1 rounded bg-primary/30 border border-electric-violet/40 font-label text-label-sm uppercase text-pure-white">Configure</button>
+                <button type="button" class="ai-proto-btn py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-cyan">Test</button>
+              </div>
+            </div>
+
+            <!-- Compatible Third-Party -->
+            <div class="rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Compatible API</span>
+                <span class="px-2 py-0.5 rounded bg-surface-glass font-mono text-mono-sm text-text-muted">Disabled</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary">Custom OpenAI-Compatible</p>
+              <p class="font-mono text-mono-sm text-text-muted tabular-nums">Requests: 0 · Errors: 0</p>
+              <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="ai-proto-btn py-1 rounded bg-surface-glass border border-pure-white/15 font-label text-label-sm uppercase text-pure-white">Configure</button>
+                <button type="button" class="ai-proto-btn py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Enable</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- API CONFIGURATION FORM & CONNECTION TEST CENTER -->
+        <section id="api-config" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-7 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-pure-white">API Key &amp; Provider Configuration</span>
+              <span class="font-mono text-mono-sm text-cyan">Vault Secret Storage</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-text-secondary">Provider</span>
+                <select class="rounded bg-deep-black/80 border border-outline-subtle font-body text-body-md text-pure-white px-gutter-sm py-2">
+                  <option>Google Gemini</option>
+                  <option>OpenAI</option>
+                  <option>Anthropic Claude</option>
+                  <option>Custom Endpoint</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-text-secondary">API Key (Masked)</span>
+                <div class="flex items-center rounded bg-deep-black/80 border border-outline-subtle px-gutter-sm py-2">
+                  <input id="api-key-input" type="password" value="sk-chromatica-demo-key-masked" class="w-full bg-transparent border-0 font-mono text-mono-sm text-pure-white focus:ring-0 p-0">
+                  <button id="toggle-key-btn" type="button" class="font-label text-label-sm uppercase text-cyan ml-2">Show</button>
+                </div>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-text-secondary">API Endpoint</span>
+                <input type="text" value="https://generativelanguage.googleapis.com/v1beta" class="rounded bg-deep-black/80 border border-outline-subtle font-mono text-mono-sm text-pure-white px-gutter-sm py-2">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-text-secondary">Project / Org ID</span>
+                <input type="text" placeholder="Optional project identifier" class="rounded bg-deep-black/80 border border-outline-subtle font-mono text-mono-sm text-pure-white px-gutter-sm py-2">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-pure-white/10">
+              <span class="font-mono text-mono-sm text-text-muted">Changes require backend secret vault &amp; audit log</span>
+              <div class="flex gap-gutter-xs">
+                <button type="button" class="ai-proto-btn px-gutter-md py-1.5 rounded bg-surface-glass border border-pure-white/15 font-label text-label-sm uppercase text-cyan">Test Connection</button>
+                <button type="button" class="ai-proto-btn px-gutter-md py-1.5 rounded text-on-primary font-label text-label-sm uppercase" style="background: linear-gradient(135deg, #6D3BD7 0%, #B4136D 100%);">Save Configuration</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONNECTION TEST CENTER -->
+          <div class="lg:col-span-5 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-pure-white">Connection Test Center</span>
+            <div class="p-gutter-md rounded-md bg-deep-black/75 border border-pure-white/10 font-mono text-mono-sm flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span class="text-text-secondary">Auth Check:</span><span class="text-warning">Awaiting Backend</span></div>
+              <div class="flex justify-between"><span class="text-text-secondary">Endpoint Verify:</span><span class="text-text-muted">Not Tested</span></div>
+              <div class="flex justify-between"><span class="text-text-secondary">Model Availability:</span><span class="text-text-muted">—</span></div>
+              <div class="flex justify-between"><span class="text-text-secondary">Measured Latency:</span><span class="text-text-muted">— ms</span></div>
+            </div>
+            <button type="button" class="ai-proto-btn w-full py-gutter-sm rounded bg-cyan/15 border border-cyan/40 font-label text-label-sm uppercase text-cyan">Run Diagnostic Request (Prototype)</button>
+          </div>
+        </section>
+
+        <!-- AI FEATURE ASSIGNMENT (5 SERVICES) -->
+        <section id="features" class="rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">AI Feature Assignment &amp; Routing</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">A. AI Color Generator</span>
+              <p class="font-mono text-mono-sm text-pure-white">Gemini 2.5 Pro · Max 10</p>
+              <span class="font-mono text-mono-sm text-text-muted">Text + Image Ref</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">B. AI Color Application</span>
+              <p class="font-mono text-mono-sm text-pure-white">Vision + Seg + Edit</p>
+              <span class="font-mono text-mono-sm text-text-muted">Max 25 MB Image</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">C. Color Assistant</span>
+              <p class="font-mono text-mono-sm text-pure-white">Claude 3.7 · Temp 0.4</p>
+              <span class="font-mono text-mono-sm text-text-muted">System Prompt v2.1</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">D. Pigment Intelligence</span>
+              <p class="font-mono text-mono-sm text-pure-white">Verified Knowledge</p>
+              <span class="font-mono text-mono-sm text-text-muted">Sim Separated</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">E. Harmony Assistant</span>
+              <p class="font-mono text-mono-sm text-pure-white">Analysis + Recommend</p>
+              <span class="font-mono text-mono-sm text-text-muted">Fallback: OpenAI</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMPT TEMPLATES & AI LOGS -->
+        <section id="logs" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div id="prompts" class="lg:col-span-5 rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-pure-white">Prompt Template Center</span>
+              <button type="button" class="ai-proto-btn font-label text-label-sm uppercase text-cyan">+ New Template</button>
+            </div>
+            <div class="flex flex-col gap-gutter-xs font-mono text-mono-sm">
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex justify-between">
+                <span class="text-pure-white">Palette Synthesis v2.4</span>
+                <span class="text-cyan">Default</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex justify-between">
+                <span class="text-pure-white">Material Recolor Prompt</span>
+                <span class="text-text-muted">Active</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-glass/55 border border-pure-white/10 flex justify-between">
+                <span class="text-pure-white">Pigment Science Explainer</span>
+                <span class="text-text-muted">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-lg bg-surface-elevated/65 border border-pure-white/12 p-panel-pad flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-pure-white">AI Usage &amp; Request Logs (Sample)</span>
+              <span class="font-mono text-mono-sm text-text-muted">No Secrets Logged</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-mono text-mono-sm tabular-nums">
+                <thead class="text-text-muted border-b border-pure-white/10">
+                  <tr>
+                    <th class="py-1.5 pr-3">Request ID</th>
+                    <th class="py-1.5 pr-3">Provider</th>
+                    <th class="py-1.5 pr-3">Feature</th>
+                    <th class="py-1.5 pr-3">Latency</th>
+                    <th class="py-1.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-pure-white/10 text-pure-white">
+                  <tr>
+                    <td class="py-2 pr-3 text-cyan">req_demo_01</td>
+                    <td class="py-2 pr-3">Gemini</td>
+                    <td class="py-2 pr-3">Generator</td>
+                    <td class="py-2 pr-3">— ms</td>
+                    <td class="py-2 text-text-muted">Sample</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 text-cyan">req_demo_02</td>
+                    <td class="py-2 pr-3">OpenAI</td>
+                    <td class="py-2 pr-3">Application</td>
+                    <td class="py-2 pr-3">— ms</td>
+                    <td class="py-2 text-text-muted">Sample</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Prototype Toast -->
+    <div id="aiadm-toast" class="fixed bottom-gutter-lg right-gutter-lg z-50 hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-deep-black/90 backdrop-blur-xl border border-cyan/50 shadow-[0_12px_32px_rgba(0,0,0,0.8)]">
+      <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">info</span>
+      <span id="aiadm-toast-text" class="font-body text-body-md text-pure-white">UI prototype action.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleKey = document.getElementById('toggle-key-btn');
+      var keyInput = document.getElementById('api-key-input');
+      if (toggleKey && keyInput) {
+        toggleKey.addEventListener('click', function () {
+          var isPwd = keyInput.type === 'password';
+          keyInput.type = isPwd ? 'text' : 'password';
+          toggleKey.textContent = isPwd ? 'Hide' : 'Show';
+        });
+      }
+      var toast = document.getElementById('aiadm-toast');
+      var toastText = document.getElementById('aiadm-toast-text');
+      document.querySelectorAll('.ai-proto-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!toast || !toastText) return;
+          toastText.textContent = 'UI Prototype (' + btn.textContent.trim() + ') — requires secure backend API.';
+          toast.classList.remove('hidden');
+          toast.classList.add('flex');
+          clearTimeout(window.__aiAdmTimer);
+          window.__aiAdmTimer = setTimeout(function () {
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+          }, 2600);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

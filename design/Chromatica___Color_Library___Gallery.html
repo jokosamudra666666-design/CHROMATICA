@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatica — Color Library &amp; Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72261bbc44f4716c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#050505',
+        'dark-navy': '#090D18',
+        'electric-violet': '#8B5CF6',
+        'cyan': '#22D3EE',
+        'magenta': '#EC4899',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F4F6',
+        'surface': '#050505',
+        'on-surface': '#F3F4F6',
+        'surface-elevated': '#090D18',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-glass': '#171B27',
+        'on-surface-glass': '#DFE2F2',
+        'surface-muted': '#2C303C',
+        'on-surface-muted': '#C3C6D6',
+        'primary': '#6D3BD7',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#8B5CF6',
+        'on-primary-glow': '#050505',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'tertiary': '#EC4899',
+        'on-tertiary': '#050505',
+        'outline': '#434653',
+        'outline-subtle': '#2C303C',
+        'text-secondary': '#A7ABBA',
+        'text-muted': '#8D909F',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#FF5449',
+        'on-error': '#050505',
+        'violet-10': '#23005C',
+        'violet-20': '#3C0091',
+        'violet-30': '#5516BE',
+        'violet-80': '#D0BCFF',
+        'violet-90': '#E9DDFF',
+        'cyan-10': '#001F25',
+        'cyan-20': '#00363E',
+        'cyan-80': '#2FD9F4',
+        'cyan-90': '#A2EEFF',
+        'magenta-10': '#3E0022',
+        'magenta-20': '#640039',
+        'magenta-80': '#FFB0CD',
+        'navy-10': '#171B27',
+        'navy-20': '#2C303C',
+        'navy-30': '#434653',
+        'navy-70': '#A7ABBA',
+        'navy-80': '#C3C6D6',
+        'navy-90': '#DFE2F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '20px',
+        'section': '32px',
+        'stage-gap': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'editorial': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'editorial-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'panel-enter': '260ms',
+        'panel-exit': '180ms',
+        'spectral-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'spectral-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'spectral-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400..600;1,400..600&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet/30 selection:text-pure-white" style="background-image: radial-gradient(circle at 14% 10%, rgba(139, 92, 246, 0.14), transparent 42%), radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.12), transparent 38%), radial-gradient(circle at 50% 82%, rgba(236, 72, 153, 0.06), transparent 48%);">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER AND NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-deep-black/80 backdrop-blur-2xl border-b border-pure-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../chromatica-home/ChromaticaHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="lib-b1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient>
+              <linearGradient id="lib-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"></stop><stop offset="100%" stop-color="#EC4899"></stop></linearGradient>
+              <linearGradient id="lib-b3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#EC4899"></stop><stop offset="100%" stop-color="#F97316"></stop></linearGradient>
+              <linearGradient id="lib-b4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F97316"></stop><stop offset="100%" stop-color="#FBBF24"></stop></linearGradient>
+              <linearGradient id="lib-b5" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#14B8A6"></stop><stop offset="100%" stop-color="#22D3EE"></stop></linearGradient>
+              <linearGradient id="lib-b6" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient>
+              <radialGradient id="lib-hex" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="60%" stop-color="#E0F7FF"></stop><stop offset="100%" stop-color="#D0BCFF"></stop></radialGradient>
+              <clipPath id="lib-iris"><path d="M60,8 A52,52 0 1,1 59.99,8 Z M60,36 L79.5,47.5 L79.5,72.5 L60,84 L40.5,72.5 L40.5,47.5 Z" clip-rule="evenodd"></path></clipPath>
+            </defs>
+            <g clip-path="url(#lib-iris)">
+              <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#lib-b1)"></path>
+              <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#lib-b2)"></path>
+              <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#lib-b3)"></path>
+              <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#lib-b4)"></path>
+              <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#lib-b5)"></path>
+              <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#lib-b6)"></path>
+              <path d="M35,14 Q64,34 78,52" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M88,16 Q82,48 76,66" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M108,62 Q82,76 62,80" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M84,106 Q56,86 42,68" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M32,104 Q38,72 44,54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M12,58 Q38,44 58,40" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+            </g>
+            <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#lib-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+          </svg>
+          <span class="font-headline text-title-md tracking-wide" data-design-text-token="title-md">
+            <span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span>
+          </span>
+        </a>
+
+        <nav aria-label="Studio navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../chromatica-home/ChromaticaHome.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Home</a>
+          <a href="../digital-mixing-studio/DigitalMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Digital Mixing</a>
+          <a href="../pigment-mixing-studio/PigmentMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Pigment Mixing</a>
+          <a href="../ai-color-generator/AIColorGenerator.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">AI Color Generator</a>
+          <a href="../ai-color-application/AIColorApplicationStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">AI Color Application</a>
+          <a href="../color-harmony-explorer/ColorHarmonyExplorer.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Color Harmony</a>
+          <a href="#color-library" class="font-body text-body-md text-cyan font-medium border-b-2 border-cyan pb-gutter-xs">Color Library</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-dashboard/AdminDashboard.html" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded bg-surface-glass/70 border border-pure-white/15 font-label text-label-sm uppercase text-text-secondary hover:text-cyan hover:border-cyan/50 transition-colors" title="Protected Admin Control Center">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+            <span>Admin</span>
+          </a>
+          <button type="button" class="proto-action inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded text-on-primary shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:brightness-110 transition-all" style="background: linear-gradient(135deg, #6D3BD7 0%, #B4136D 100%);">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-sm uppercase">Add New Color</span>
+          </button>
+          <button type="button" aria-label="Settings" class="hidden sm:inline-flex p-gutter-xs rounded-full bg-surface-glass/75 border border-pure-white/12 text-text-secondary hover:text-pure-white">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-gutter-xs rounded-full bg-surface-glass/75 border border-pure-white/12">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</span>
+            <span class="hidden sm:inline font-body text-body-md text-pure-white">Elena V.</span>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface-glass/75 border border-pure-white/15 text-pure-white">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- LIBRARY HERO SECTION -->
+      <section class="relative overflow-hidden rounded-xl bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-gutter-xl md:p-section shadow-[0_28px_72px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-glass/80 border border-pure-white/12 font-label text-label-sm uppercase text-cyan">THE ULTIMATE COLOR COLLECTION</span>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-electric-violet/20 border border-electric-violet/35 font-mono text-mono-sm text-violet-80">Interactive UI Prototype · Sample Library</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+              Explore the <span class="font-editorial italic font-normal text-cyan">Universe of Color.</span>
+            </h1>
+            <p class="font-body text-body-lg text-text-secondary max-w-xl" data-design-text-token="body-lg">
+              Discover, collect, organize, and manage your creative color universe across curated specimens, palettes, and spectral families.
+            </p>
+
+            <!-- Search Bar with Intelligent Suggestions -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm rounded-md bg-deep-black/80 border border-outline-subtle px-gutter-md py-gutter-sm focus-within:border-cyan">
+                <span class="material-symbols-outlined text-cyan text-[20px]" aria-hidden="true">search</span>
+                <input id="lib-search" type="search" placeholder="Search by color name, HEX, mood, or collection..." class="w-full bg-transparent border-0 text-body-md text-pure-white placeholder:text-text-muted focus:ring-0 p-0">
+                <span class="font-mono text-mono-sm text-text-muted shrink-0">2,480 Specimens</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-text-muted">Suggestions:</span>
+                <button type="button" class="search-chip px-gutter-sm py-0.5 rounded-full bg-surface-glass/70 border border-pure-white/10 font-mono text-mono-sm text-cyan hover:border-cyan">Ocean &amp; Sky</button>
+                <button type="button" class="search-chip px-gutter-sm py-0.5 rounded-full bg-surface-glass/70 border border-pure-white/10 font-mono text-mono-sm text-pure-white hover:border-electric-violet">Electric Violet</button>
+                <button type="button" class="search-chip px-gutter-sm py-0.5 rounded-full bg-surface-glass/70 border border-pure-white/10 font-mono text-mono-sm text-pure-white hover:border-electric-violet">Luxury Gold</button>
+                <button type="button" class="search-chip px-gutter-sm py-0.5 rounded-full bg-surface-glass/70 border border-pure-white/10 font-mono text-mono-sm text-pure-white hover:border-electric-violet">Minimalist</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="rounded-lg overflow-hidden border border-pure-white/15 bg-deep-black/80 shadow-[0_20px_50px_rgba(34,211,238,0.18)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVnEb7tGQh2dNDgS_oOoOJv4kV7imfs2mdmKyc-nsE-vm3PW8l8LgZTTPOYO0KzRYZvMIcpP4ND1-8chq7_BOFPzUX4kHXoXowYArX7YRfc0d-3aCuxG30tvdKi2VIyVpzAHgnCaC5gvLQ6xz-PRjxHbxSW2_dbgJrQzeDoi1H7799aBV94McK8f-GeVWXzi89NWXuh7e0bnV7XtwNbHpgaeagjcBYiIQHyy-hVi9z1sAOlnVskypzeI2Q" alt="Curated Chromatica 3D color library specimens" class="w-full aspect-video object-cover" data-stitch-original-src="4989269732a1f1bd===../../images/feat_color_library.jpg">
+            </div>
+            <!-- Large Visual Color Spectrum Strip -->
+            <div class="h-3 rounded-full border border-pure-white/15" style="background: linear-gradient(90deg, #EC4899 0%, #F97316 20%, #FBBF24 38%, #10B981 56%, #22D3EE 74%, #3B82F6 86%, #8B5CF6 100%);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSONAL COLOR WORKSPACE & ADVANCED FILTERING -->
+      <section class="rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+        <!-- Personal Workspace Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-pure-white/10">
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">My Colors</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">My Palettes</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Favorites</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Recently Viewed</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Recently Created</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Shared</button>
+            <button type="button" class="ws-tab px-gutter-sm py-1.5 rounded-sm bg-surface-glass text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Projects</button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-text-muted">Sort:</span>
+            <select aria-label="Sort colors" class="rounded bg-deep-black/80 border border-outline-subtle font-body text-body-md text-pure-white px-gutter-sm py-1">
+              <option>Newest</option>
+              <option>Oldest</option>
+              <option>Alphabetical</option>
+              <option>Most Used</option>
+              <option>Most Popular</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtering & Color Management Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-cyan">All Hues</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Warm / Cool</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Temperature</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Color Families</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Harmony</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/10 font-label text-label-sm uppercase text-text-secondary">Tags</span>
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="proto-action px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Bulk Select</button>
+            <button type="button" class="proto-action px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Bulk Favorite</button>
+            <button type="button" class="proto-action px-gutter-sm py-1 rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-cyan hover:border-cyan">Bulk Export</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADVANCED COLOR LIBRARY + COLOR DETAIL PANEL -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Color Swatch Cards Grid -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md" id="swatch-grid">
+          <!-- Card 1 -->
+          <article data-name="Electric Violet" data-hex="#8B5CF6" data-rgb="139, 92, 246" data-hsl="258°, 90%, 66%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border-2 border-cyan shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #8B5CF6;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Spectral</span>
+              <span class="material-symbols-outlined text-pure-white text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Electric Violet</h2>
+                <span class="font-mono text-mono-sm text-cyan">#8B5CF6</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 139, 92, 246 · HSL 258°, 90%, 66%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-name="Abyssal Cyan" data-hex="#22D3EE" data-rgb="34, 211, 238" data-hsl="188°, 86%, 53%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border border-pure-white/12 hover:border-electric-violet shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #22D3EE;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Ocean &amp; Sky</span>
+              <span class="material-symbols-outlined text-deep-black text-[20px]" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Abyssal Cyan</h2>
+                <span class="font-mono text-mono-sm text-cyan">#22D3EE</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 34, 211, 238 · HSL 188°, 86%, 53%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-name="Laser Magenta" data-hex="#EC4899" data-rgb="236, 72, 153" data-hsl="330°, 81%, 60%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border border-pure-white/12 hover:border-electric-violet shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #EC4899;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Neon</span>
+              <span class="material-symbols-outlined text-pure-white text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Laser Magenta</h2>
+                <span class="font-mono text-mono-sm text-cyan">#EC4899</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 236, 72, 153 · HSL 330°, 81%, 60%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-name="Solar Amber" data-hex="#F59E0B" data-rgb="245, 158, 11" data-hsl="38°, 92%, 50%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border border-pure-white/12 hover:border-electric-violet shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #F59E0B;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Luxury</span>
+              <span class="material-symbols-outlined text-deep-black text-[20px]" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Solar Amber</h2>
+                <span class="font-mono text-mono-sm text-cyan">#F59E0B</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 245, 158, 11 · HSL 38°, 92%, 50%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-name="Viridian Mineral" data-hex="#10B981" data-rgb="16, 185, 129" data-hsl="160°, 84%, 39%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border border-pure-white/12 hover:border-electric-violet shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #10B981;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Nature</span>
+              <span class="material-symbols-outlined text-deep-black text-[20px]" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Viridian Mineral</h2>
+                <span class="font-mono text-mono-sm text-cyan">#10B981</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 16, 185, 129 · HSL 160°, 84%, 39%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-name="Deep Cobalt" data-hex="#3B82F6" data-rgb="59, 130, 246" data-hsl="217°, 91%, 60%" class="swatch-card rounded-lg overflow-hidden bg-surface-elevated/70 border border-pure-white/12 hover:border-electric-violet shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col cursor-pointer">
+            <div class="h-32 relative p-gutter-sm flex items-start justify-between" style="background-color: #3B82F6;">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-deep-black/75 font-label text-label-sm uppercase text-pure-white">Corporate</span>
+              <span class="material-symbols-outlined text-pure-white text-[20px]" aria-hidden="true">favorite</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-pure-white">Deep Cobalt</h2>
+                <span class="font-mono text-mono-sm text-cyan">#3B82F6</span>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums">RGB 59, 130, 246 · HSL 217°, 91%, 60%</p>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-pure-white/10">
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-pure-white hover:text-cyan">Copy</button>
+                <button type="button" class="proto-action flex-1 py-1 rounded bg-surface-glass font-label text-label-sm uppercase text-text-secondary hover:text-pure-white">Collect</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- COLOR DETAIL PANEL -->
+        <aside class="lg:col-span-4 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md uppercase text-pure-white">Color Detail Panel</span>
+            <span class="font-mono text-mono-sm text-cyan">Selected Specimen</span>
+          </div>
+
+          <div id="detail-swatch-box" class="h-24 rounded-md border border-pure-white/15 p-gutter-md flex items-end justify-between" style="background: linear-gradient(135deg, #23005C 0%, #6D3BD7 60%, #8B5CF6 100%);">
+            <div>
+              <span id="detail-title" class="font-title text-title-lg text-pure-white block">Electric Violet</span>
+              <span id="detail-hex-code" class="font-mono text-mono-md text-pure-white">#8B5CF6</span>
+            </div>
+            <button type="button" class="proto-action px-gutter-sm py-1 rounded bg-deep-black/80 border border-pure-white/20 font-label text-label-sm uppercase text-pure-white">Copy</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm tabular-nums">
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">RGB</span>
+              <span id="detail-rgb" class="text-pure-white">139, 92, 246</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">HSL</span>
+              <span id="detail-hsl" class="text-pure-white">258°, 90%, 66%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">CMYK</span>
+              <span class="text-pure-white">43, 63, 0, 4</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">Temp</span>
+              <span class="text-cyan">Cool · 7400K</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Harmony &amp; Tonal Variations</span>
+            <div class="grid grid-cols-5 h-7 rounded overflow-hidden border border-pure-white/15">
+              <span style="background-color: #E9DDFF;"></span>
+              <span style="background-color: #D0BCFF;"></span>
+              <span style="background-color: #8B5CF6;"></span>
+              <span style="background-color: #5516BE;"></span>
+              <span style="background-color: #23005C;"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Suggested Pairings</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <div class="p-1.5 rounded bg-surface-glass/50 border border-pure-white/10 flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded shrink-0" style="background-color: #22D3EE;"></span>
+                <span class="font-mono text-mono-sm text-pure-white">#22D3EE</span>
+              </div>
+              <div class="p-1.5 rounded bg-surface-glass/50 border border-pure-white/10 flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded shrink-0" style="background-color: #EC4899;"></span>
+                <span class="font-mono text-mono-sm text-pure-white">#EC4899</span>
+              </div>
+              <div class="p-1.5 rounded bg-surface-glass/50 border border-pure-white/10 flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded shrink-0" style="background-color: #090D18;"></span>
+                <span class="font-mono text-mono-sm text-pure-white">#090D18</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- CURATED COLOR COLLECTIONS (10 COLLECTIONS) -->
+      <section class="rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-md uppercase text-pure-white block">Curated Color Collections</span>
+            <span class="font-mono text-mono-sm text-text-secondary">10 Specialized Chromatic Libraries</span>
+          </div>
+          <button type="button" class="proto-action px-gutter-sm py-1.5 rounded bg-surface-glass border border-pure-white/15 font-label text-label-sm uppercase text-cyan hover:border-cyan">Create New Collection</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-gutter-sm">
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #064E3B, #10B981, #A7F3D0);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Nature Colors</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">184 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #090D18, #22D3EE, #A2EEFF);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Ocean &amp; Sky</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">210 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #23005C, #8B5CF6, #F59E0B);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Luxury Colors</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">142 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #171B27, #8D909F, #F3F4F6);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Minimalist</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">96 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #D0BCFF, #A2EEFF, #FFB0CD);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Pastel</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">160 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #451A03, #B45309, #FDE68A);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Earth Tones</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">128 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #22D3EE, #8B5CF6, #EC4899);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Neon Spectrum</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">115 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #050505, #434653, #C3C6D6);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Architectural</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">174 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #640039, #EC4899, #F97316);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Fashion Colors</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">192 colors</p></div>
+          </div>
+          <div class="rounded-md overflow-hidden bg-surface-glass/55 border border-pure-white/10">
+            <div class="h-14" style="background: linear-gradient(135deg, #090D18, #3B82F6, #22D3EE);"></div>
+            <div class="p-gutter-sm"><p class="font-title text-title-md text-pure-white">Corporate ID</p><p class="font-mono text-mono-sm text-text-muted tabular-nums">136 colors</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PALETTE LIBRARY, VISUAL GALLERY & IMPORT/EXPORT -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Palette Library -->
+        <div class="lg:col-span-7 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">Saved Palette Library</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-pure-white">Abyssal Violet Horizon</h3>
+                  <span class="font-mono text-mono-sm text-cyan">Triadic · Created Dec 08</span>
+                </div>
+                <div class="flex gap-gutter-xs">
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-deep-black/70 font-label text-label-sm uppercase text-pure-white">Edit</button>
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-deep-black/70 font-label text-label-sm uppercase text-pure-white">Duplicate</button>
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-cyan/15 font-label text-label-sm uppercase text-cyan">Export</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-5 h-8 rounded overflow-hidden border border-pure-white/15">
+                <span style="background-color: #090D18;"></span>
+                <span style="background-color: #6D3BD7;"></span>
+                <span style="background-color: #8B5CF6;"></span>
+                <span style="background-color: #22D3EE;"></span>
+                <span style="background-color: #DFE2F2;"></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-pure-white">Solaris Velvet Studio</h3>
+                  <span class="font-mono text-mono-sm text-cyan">Split Complementary · Created Dec 06</span>
+                </div>
+                <div class="flex gap-gutter-xs">
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-deep-black/70 font-label text-label-sm uppercase text-pure-white">Edit</button>
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-deep-black/70 font-label text-label-sm uppercase text-pure-white">Duplicate</button>
+                  <button type="button" class="proto-action px-2 py-1 rounded bg-cyan/15 font-label text-label-sm uppercase text-cyan">Export</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-5 h-8 rounded overflow-hidden border border-pure-white/15">
+                <span style="background-color: #050505;"></span>
+                <span style="background-color: #EC4899;"></span>
+                <span style="background-color: #F59E0B;"></span>
+                <span style="background-color: #3B82F6;"></span>
+                <span style="background-color: #F3F4F6;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Import & Export + Editorial Visual Gallery -->
+        <div class="lg:col-span-5 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">Import, Export &amp; Visual Gallery</span>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" class="proto-action py-gutter-xs px-gutter-sm rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Import from Image</button>
+            <button type="button" class="proto-action py-gutter-xs px-gutter-sm rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Upload Palette</button>
+            <button type="button" class="proto-action py-gutter-xs px-gutter-sm rounded bg-cyan/15 border border-cyan/40 font-label text-label-sm uppercase text-cyan">Export PNG Sheet</button>
+            <button type="button" class="proto-action py-gutter-xs px-gutter-sm rounded bg-surface-glass border border-pure-white/12 font-label text-label-sm uppercase text-pure-white">JSON / CSV / ASE</button>
+          </div>
+          <button type="button" class="proto-action w-full py-gutter-xs px-gutter-sm rounded bg-surface-glass border border-pure-white/15 font-label text-label-sm uppercase text-pure-white hover:border-electric-violet">Copy CSS Variables</button>
+
+          <div class="rounded-md overflow-hidden border border-pure-white/15 bg-deep-black/75">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7T838-69zN3sGeXTrpPNPXcj0AuscPGieUOQ18g5EXQDFfu1JhEnRdCAumUHGM57pwuFF6mR2alUIIOPrnVqPi-WXhioKhCCjXGBJHTCkGCL17aWZs5R8--883sCwYHNgmmOIVJzh1ctmjoO3qLgTebJBDFyvMTI74MNBM8QCnIxeW1VRuQA4IJ681A3oh1kXX2c0E0o1kiPpYuuKphPdjCLHFBYvCwuegXEEQYMYh9fdDJ2IpU_GTj8F" alt="Editorial spectral glass composition" class="w-full h-32 object-cover" data-stitch-original-src="d5e5db6b33350655===../../images/intro_spectrum_3d.jpg">
+            <div class="p-gutter-sm flex items-center justify-between">
+              <span class="font-title text-title-md text-pure-white">Editorial Spectral Study</span>
+              <span class="font-mono text-mono-sm text-cyan">Gallery Edition</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Prototype Toast -->
+    <div id="lib-toast" class="fixed bottom-gutter-lg right-gutter-lg z-50 hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-deep-black/90 backdrop-blur-xl border border-cyan/50 shadow-[0_12px_32px_rgba(0,0,0,0.8)]">
+      <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">info</span>
+      <span id="lib-toast-text" class="font-body text-body-md text-pure-white">Prototype preview updated.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('lib-toast');
+      var toastText = document.getElementById('lib-toast-text');
+
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__libTimer);
+        window.__libTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      }
+
+      document.querySelectorAll('.swatch-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.swatch-card').forEach(function (c) {
+            c.classList.remove('border-2', 'border-cyan');
+            c.classList.add('border', 'border-pure-white/12');
+          });
+          card.classList.remove('border', 'border-pure-white/12');
+          card.classList.add('border-2', 'border-cyan');
+          var name = card.getAttribute('data-name') || 'Electric Violet';
+          var hex = card.getAttribute('data-hex') || '#8B5CF6';
+          var rgb = card.getAttribute('data-rgb') || '139, 92, 246';
+          var hsl = card.getAttribute('data-hsl') || '258°, 90%, 66%';
+          var titleEl = document.getElementById('detail-title');
+          var hexEl = document.getElementById('detail-hex-code');
+          var rgbEl = document.getElementById('detail-rgb');
+          var hslEl = document.getElementById('detail-hsl');
+          var boxEl = document.getElementById('detail-swatch-box');
+          if (titleEl) titleEl.textContent = name;
+          if (hexEl) hexEl.textContent = hex;
+          if (rgbEl) rgbEl.textContent = rgb;
+          if (hslEl) hslEl.textContent = hsl;
+          if (boxEl) boxEl.style.background = 'linear-gradient(135deg, #090D18 0%, ' + hex + ' 100%)';
+        });
+      });
+
+      document.querySelectorAll('.ws-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.ws-tab').forEach(function (t) {
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('bg-surface-glass', 'text-text-secondary');
+          });
+          tab.classList.remove('bg-surface-glass', 'text-text-secondary');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          showToast('Switched workspace view: ' + tab.textContent.trim());
+        });
+      });
+
+      document.querySelectorAll('.proto-action').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showToast('UI prototype action (' + btn.textContent.trim() + ') — connect backend to persist.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

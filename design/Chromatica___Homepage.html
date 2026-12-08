@@ -1,0 +1,687 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatica — The Color Intelligence Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72261bbc44f4716c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#050505',
+        'dark-navy': '#090D18',
+        'electric-violet': '#8B5CF6',
+        'cyan': '#22D3EE',
+        'magenta': '#EC4899',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F4F6',
+        'surface': '#050505',
+        'on-surface': '#F3F4F6',
+        'surface-elevated': '#090D18',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-glass': '#171B27',
+        'on-surface-glass': '#DFE2F2',
+        'surface-muted': '#2C303C',
+        'on-surface-muted': '#C3C6D6',
+        'primary': '#6D3BD7',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#8B5CF6',
+        'on-primary-glow': '#050505',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'tertiary': '#EC4899',
+        'on-tertiary': '#050505',
+        'outline': '#434653',
+        'outline-subtle': '#2C303C',
+        'text-secondary': '#A7ABBA',
+        'text-muted': '#8D909F',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#FF5449',
+        'on-error': '#050505',
+        'violet-10': '#23005C',
+        'violet-20': '#3C0091',
+        'violet-30': '#5516BE',
+        'violet-80': '#D0BCFF',
+        'violet-90': '#E9DDFF',
+        'cyan-10': '#001F25',
+        'cyan-20': '#00363E',
+        'cyan-80': '#2FD9F4',
+        'cyan-90': '#A2EEFF',
+        'magenta-10': '#3E0022',
+        'magenta-20': '#640039',
+        'magenta-80': '#FFB0CD',
+        'navy-10': '#171B27',
+        'navy-20': '#2C303C',
+        'navy-30': '#434653',
+        'navy-70': '#A7ABBA',
+        'navy-80': '#C3C6D6',
+        'navy-90': '#DFE2F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '20px',
+        'section': '32px',
+        'stage-gap': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'editorial': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'editorial-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'panel-enter': '260ms',
+        'panel-exit': '180ms',
+        'spectral-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'spectral-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'spectral-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400..600;1,400..600&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet/30 selection:text-pure-white" style="background-image: radial-gradient(circle at 18% 8%, rgba(139, 92, 246, 0.16), transparent 42%), radial-gradient(circle at 82% 14%, rgba(34, 211, 238, 0.12), transparent 38%), radial-gradient(circle at 50% 62%, rgba(236, 72, 153, 0.06), transparent 48%);">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- 1. STICKY TRANSLUCENT NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 bg-deep-black/75 backdrop-blur-2xl border-b border-pure-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-section py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- CHROMATICA Logo -->
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded" aria-label="Chromatica Home">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdr-b1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient>
+              <linearGradient id="hdr-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"></stop><stop offset="100%" stop-color="#EC4899"></stop></linearGradient>
+              <linearGradient id="hdr-b3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#EC4899"></stop><stop offset="100%" stop-color="#F97316"></stop></linearGradient>
+              <linearGradient id="hdr-b4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F97316"></stop><stop offset="100%" stop-color="#FBBF24"></stop></linearGradient>
+              <linearGradient id="hdr-b5" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#14B8A6"></stop><stop offset="100%" stop-color="#22D3EE"></stop></linearGradient>
+              <linearGradient id="hdr-b6" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient>
+              <radialGradient id="hdr-hex" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="60%" stop-color="#E0F7FF"></stop><stop offset="100%" stop-color="#D0BCFF"></stop></radialGradient>
+              <clipPath id="hdr-iris"><path d="M60,8 A52,52 0 1,1 59.99,8 Z M60,36 L79.5,47.5 L79.5,72.5 L60,84 L40.5,72.5 L40.5,47.5 Z" clip-rule="evenodd"></path></clipPath>
+            </defs>
+            <g clip-path="url(#hdr-iris)">
+              <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#hdr-b1)"></path>
+              <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#hdr-b2)"></path>
+              <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#hdr-b3)"></path>
+              <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#hdr-b4)"></path>
+              <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#hdr-b5)"></path>
+              <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#hdr-b6)"></path>
+              <path d="M35,14 Q64,34 78,52" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M88,16 Q82,48 76,66" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M108,62 Q82,76 62,80" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M84,106 Q56,86 42,68" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M32,104 Q38,72 44,54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M12,58 Q38,44 58,40" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+            </g>
+            <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#hdr-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+          </svg>
+          <span class="font-headline text-title-md tracking-wide" data-design-text-token="title-md">
+            <span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-body text-body-md text-cyan border-b-2 border-cyan pb-gutter-xs" data-design-text-token="body-md">Home</a>
+          <a href="../digital-mixing-studio/DigitalMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">Digital Mixing</a>
+          <a href="../pigment-mixing-studio/PigmentMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">Pigment Mixing</a>
+          <a href="../ai-color-generator/AIColorGenerator.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">AI Color Generator</a>
+          <a href="../ai-color-application/AIColorApplicationStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">AI Color Application</a>
+          <a href="../color-harmony-explorer/ColorHarmonyExplorer.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">Color Harmony</a>
+          <a href="../color-library/ColorLibraryGallery.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors duration-state-change" data-design-text-token="body-md">Color Library</a>
+        </nav>
+
+        <!-- Primary CTA + Separated Admin + Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-dashboard/AdminDashboard.html" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded bg-surface-glass/70 border border-pure-white/15 font-label text-label-sm uppercase text-text-secondary hover:text-cyan hover:border-cyan/50 transition-colors" title="Protected Admin Control Center">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+            <span>Admin</span>
+          </a>
+          <a href="../digital-mixing-studio/DigitalMixingStudio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-electric-violet/50 shadow-[0_0_24px_rgba(139,92,246,0.35),inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-electric-violet hover:shadow-[0_0_32px_rgba(139,92,246,0.55)] transition-all duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Creating</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-glass/70 border border-pure-white/15 text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-pure-white/10 bg-surface-elevated/95 backdrop-blur-2xl px-gutter-lg py-gutter-lg">
+        <nav class="flex flex-col gap-gutter-md" aria-label="Mobile navigation">
+          <a href="#home" class="font-body text-body-md text-pure-white">Home</a>
+          <a href="#features" class="font-body text-body-md text-text-secondary">Digital Mixing</a>
+          <a href="#features" class="font-body text-body-md text-text-secondary">Pigment Mixing</a>
+          <a href="#ai-generator" class="font-body text-body-md text-text-secondary">AI Color Generator</a>
+          <a href="#interactive-studio" class="font-body text-body-md text-text-secondary">AI Color Application</a>
+          <a href="#color-library" class="font-body text-body-md text-text-secondary">Color Library</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 2. CINEMATIC HERO SECTION -->
+      <section id="home" class="relative overflow-hidden max-w-7xl mx-auto px-gutter-lg md:px-section pt-stage-gap pb-stage-gap lg:py-stage-gap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-stage-gap items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="inline-flex items-center gap-gutter-sm w-fit px-gutter-md py-gutter-xs rounded-full bg-surface-glass/70 backdrop-blur-xl border border-pure-white/12">
+              <span class="w-2 h-2 rounded-full bg-cyan shadow-[0_0_10px_rgba(34,211,238,0.9)]"></span>
+              <span class="font-label text-label-sm uppercase text-cyan" data-design-text-token="label-sm">THE COLOR INTELLIGENCE STUDIO</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance" data-design-text-token="display-lg">
+              Color Beyond <span class="font-editorial italic font-normal text-cyan">Imagination.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-text-secondary max-w-xl text-pretty" data-design-text-token="body-lg">
+              Explore, create, mix, and transform colors with intelligent creative technology. Precision optical science meets luminous digital artistry.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+              <a href="#interactive-studio" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary border border-electric-violet/50 shadow-[0_0_32px_rgba(139,92,246,0.42),inset_0_1px_0_rgba(255,255,255,0.25)] hover:bg-electric-violet hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Color Studio</span>
+              </a>
+
+              <a href="#introduction" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-surface-glass/65 backdrop-blur-xl text-on-surface border border-pure-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-cyan/55 hover:bg-surface-glass/90 transition-all duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Discover Chromatica</span>
+              </a>
+            </div>
+
+            <!-- Subtle Studio Telemetry Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-xl border-t border-outline-subtle max-w-lg">
+              <div>
+                <span class="font-mono text-mono-md text-pure-white block tabular-nums" data-design-text-token="mono-md">OKLCH · CIE Lab</span>
+                <span class="font-label text-label-sm uppercase text-text-muted" data-design-text-token="label-sm">Perceptual Engine</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-md text-cyan block tabular-nums" data-design-text-token="mono-md">ΔE &lt; 0.35</span>
+                <span class="font-label text-label-sm uppercase text-text-muted" data-design-text-token="label-sm">Spectral Precision</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-md text-violet-80 block tabular-nums" data-design-text-token="mono-md">16-Bit P3</span>
+                <span class="font-label text-label-sm uppercase text-text-muted" data-design-text-token="label-sm">Wide Gamut</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Liquid Color Sphere Sculpture -->
+          <div class="lg:col-span-5 relative flex items-center justify-center">
+            <div class="pointer-events-none absolute inset-4 rounded-full blur-3xl opacity-50" style="background: radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(34,211,238,0.28) 50%, rgba(236,72,153,0.18) 80%, transparent 100%);"></div>
+            <div class="relative w-full max-w-md rounded-xl overflow-hidden bg-surface-elevated/55 backdrop-blur-2xl border border-pure-white/15 p-gutter-md shadow-[0_32px_80px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] animate-float-slow">
+              <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan/60 to-transparent"></div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAh5R1lSHb9slQIcPgeA2mKX99HjwSpGSH0nU771UkXCmDOJqnsuoWRdxgpuvmM8e4V707IrGDZug4nEClvsdl9fX2A4gEJh5IADwPVQJ0-YVzl2HqI6Mg1bzONrhKUXd-Yl7jrULp3f29C28UAeBsd6IPFK4M7jlOoe3rNjMqyBRxP0AzY0Vs14ZZ5mSWtPRkPOT6xOv9jFSTvEIh1iDZTMJYo635GcUL4eAuRqnzSApq7-HUl6gg_rMhS" alt="Floating 3D liquid-color sphere with iridescent electric violet, cyan, and magenta reflections" class="w-full aspect-square object-cover rounded-lg" data-stitch-original-src="a2e042c22e050d51===../../images/hero_liquid_sphere.jpg">
+              <div class="mt-gutter-md flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-deep-black/75 border border-pure-white/10">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #22D3EE, #8B5CF6, #EC4899);"></span>
+                  <span class="font-mono text-mono-sm text-on-surface-elevated tabular-nums" data-design-text-token="mono-sm">SPECIMEN · #8B5CF6</span>
+                </div>
+                <span class="font-mono text-mono-sm text-cyan tabular-nums" data-design-text-token="mono-sm">415 nm · D65</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COLOR INTELLIGENCE INTRODUCTION -->
+      <section id="introduction" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="relative overflow-hidden rounded-xl bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-gutter-xl md:p-stage-gap shadow-[0_24px_64px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-electric-violet/55 to-transparent"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <span class="font-label text-label-sm uppercase text-cyan" data-design-text-token="label-sm">INTEGRATED COLOR PLATFORM</span>
+              <h2 class="font-headline text-headline-lg text-pure-white text-balance" data-design-text-token="headline-lg">
+                Where Optical Science Meets <span class="font-editorial italic font-normal text-violet-80">Creative Intuition</span>
+              </h2>
+              <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+                Chromatica unifies digital spectral mixing, physical Kubelka-Munk pigment formulation, neural palette synthesis, and wide-gamut image recoloring inside a single calibrated laboratory.
+              </p>
+              <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-glass/80 border border-pure-white/10 font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">CIE Lab · OKLCH</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-glass/80 border border-pure-white/10 font-mono text-mono-sm text-violet-80" data-design-text-token="mono-sm">Kubelka-Munk Physics</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-glass/80 border border-pure-white/10 font-mono text-mono-sm text-magenta-80" data-design-text-token="mono-sm">AI LUT Transfer</span>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="rounded-lg overflow-hidden border border-pure-white/10 bg-deep-black/80 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7T838-69zN3sGeXTrpPNPXcj0AuscPGieUOQ18g5EXQDFfu1JhEnRdCAumUHGM57pwuFF6mR2alUIIOPrnVqPi-WXhioKhCCjXGBJHTCkGCL17aWZs5R8--883sCwYHNgmmOIVJzh1ctmjoO3qLgTebJBDFyvMTI74MNBM8QCnIxeW1VRuQA4IJ681A3oh1kXX2c0E0o1kiPpYuuKphPdjCLHFBYvCwuegXEEQYMYh9fdDJ2IpU_GTj8F" alt="3D optical glass prism refracting cyan, electric violet, and magenta spectral light waves" class="w-full aspect-video object-cover" data-stitch-original-src="d5e5db6b33350655===../../images/intro_spectrum_3d.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FEATURE SHOWCASE (6 PREMIUM FEATURE CARDS) -->
+      <section id="features" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <span class="font-label text-label-sm uppercase text-cyan block mb-gutter-sm" data-design-text-token="label-sm">STUDIO MODULES</span>
+            <h2 class="font-headline text-headline-lg text-pure-white" data-design-text-token="headline-lg">Six Precision Color Laboratories</h2>
+          </div>
+          <p class="font-body text-body-md text-text-secondary max-w-md" data-design-text-token="body-md">
+            Every discipline of chromatic creation, engineered with real-time spectral telemetry and glassmorphic clarity.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
+          <!-- Feature 1: Digital Color Mixing Studio -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-cyan/45 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDt9z8vNs3exfYQl1AkildXdyybmg9AXWHwo_dIoqtVMOagJ1kNLuyrP_G45QsCxNw_M7k6jv693XpyCgPmCfjGprEbxRlmfqglsYmNabbbHWQbbhRdAILXmJILZTkwavzmFfwUGL9vEOXqaPv40GFfPcPukS7Dts2rzc1fWhcGoQoQIPFHb7I-EEr4YuC4nnsWPonhW6nBEasltXzc_neqFtwNEZ022huqM7L_nwvbxgeCZt0y0PUDBAzVd_Y" alt="3D translucent liquid color droplets merging in cyan and electric violet" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="7965d0e0e9dbc3df===../../images/feat_digital_mixing.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Digital Color Mixing Studio</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Blend additive light and perceptual OKLCH gradients with zero muddy midtones.</p>
+            <a href="#interactive-studio" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-cyan hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Launch Digital Mixer</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Feature 2: Pigment Mixing Studio -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-electric-violet/50 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_S3GF3z5Fihtcq8tWvv7zbKAvI_adu6_Vp2TuEoVCy5MOerl3Wbz2ulrmA8Ct0KNkqB02Y0t_XTX7tHsu4Hd9vyprbTCkFV1AA9Lg4f49ABje9Uk8Jpr0fUBwffjT4onXtUDwLE9IbK2aYln1mrBkov-Ax_tLoA-N2IO7ajd5wrlbb8LvlRBPiCSrL5EhrY4h9uyeAWsfBrSYqX80yA3qVs8rl-9RRufWxt26Zrge0UVTYFdV-52hoUTPs1Y" alt="3D macro physical pigment swirls in deep navy, violet, and magenta" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="7c08cce4a19dee6b===../../images/feat_pigment_mixing.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Pigment Mixing Studio</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Simulate subtractive Kubelka-Munk paint physics, opacity, and CMYK ink separations.</p>
+            <a href="#interactive-studio" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-violet-80 hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Formulate Pigments</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Feature 3: AI Color Generator -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-magenta/45 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUEtmR-YUM9aXKa6KoyvLQNlA1tEVM1UEsclABmLA0CJDYeOtw46YkZ5Ji9sUH4x5N-FDQgI6NYQYWku-2a5yVURYehvSc-YXmx1zO8JzbJL_C2Up363rNxVPua_S409irHMd10eWHtfXREHz0XO3jcliaczYB2qZ17G8K5oG2VbxqjDdqBJYoS6ef2_QNrvvbeyUKrgDoaZzZXEDMjftBa_GI4Uvm_0jGFWSc4FrnEt98fs0BbIQLjNg" alt="3D crystalline neural prism radiating cyan, violet, and magenta light rays" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="5a3871c3b6fa9e7b===../../images/feat_ai_generator.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">AI Color Generator</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Synthesize contrast-verified palettes from natural language, mood, or illuminant prompts.</p>
+            <a href="#ai-generator" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-magenta-80 hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Generate Palettes</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Feature 4: AI Color Application Studio -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-cyan/45 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQWLOK9QFIOhUbnPimfjGC7HQ7Gy2vPpo7HnP9rr6C1UQcIUlVhZ4JPhyUz8KcMsu0OPrrJSlmhSIWNJylfM3xwVy05Fqb3LLMYlHycCDOZI99Yd6Fqwks9Ep82Wz9YZyzlpsuKO0xcSDVOnSXcwIRB8Hy0Hc7YRDBSQdQ-82nBovkYltc9JoypiECtwl_ESLjZQHaVk0ydulPuT8A3cV4Fc9bcoxj6gMNDU4Sf_gBUoEEWBk-iTuQWA" alt="3D architectural glass sculpture split between monochrome and cyan-violet projection" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="974332c28d5f38bf===../../images/feat_ai_recolor.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">AI Color Application Studio</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Recolor photography, 3D renders, and UI mockups while preserving natural luminance.</p>
+            <a href="#interactive-studio" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-cyan hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Open Recolor Studio</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Feature 5: Color Harmony & Explorer -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-electric-violet/50 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKVjJGyvYgLhizF-OHAq2E720u8jf1RKZBlAxKtj2FKBwHQr8AkWUCzebcid_GjjEtf6CeDjbWEkTj54T8DpWw6bCRXyqgyRb7LBtfV0H-H2zwdNatsKCRVuEC4qYayrijYOKxnPGeAB7kvXTOJTemWBOKb-EYpRwYhojRBo3DZWSRDPDnqbEIfmLWtMnlXBDLNuNru0qSmh7I6cll0DpNSjzat0m23K8oXjd6dWUbtKmslLnna_drBbwNfQ" alt="3D iridescent glass color rings and spheres orbiting in balanced harmony" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="8e25e58fe3695db6===../../images/feat_color_harmony.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Color Harmony &amp; Explorer</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Map triadic, tetradic, and split-complementary relationships across 3D gamut space.</p>
+            <a href="#interactive-studio" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-violet-80 hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Explore Harmonies</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Feature 6: Color Library & Gallery -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden flex flex-col h-full rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-magenta/45 transition-colors duration-state-change">
+            <div class="rounded-md overflow-hidden mb-gutter-lg border border-pure-white/10 bg-deep-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVnEb7tGQh2dNDgS_oOoOJv4kV7imfs2mdmKyc-nsE-vm3PW8l8LgZTTPOYO0KzRYZvMIcpP4ND1-8chq7_BOFPzUX4kHXoXowYArX7YRfc0d-3aCuxG30tvdKi2VIyVpzAHgnCaC5gvLQ6xz-PRjxHbxSW2_dbgJrQzeDoi1H7799aBV94McK8f-GeVWXzi89NWXuh7e0bnV7XtwNbHpgaeagjcBYiIQHyy-hVi9z1sAOlnVskypzeI2Q" alt="3D translucent frosted glass color specimen tiles in a dark obsidian tray" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="4989269732a1f1bd===../../images/feat_color_library.jpg">
+            </div>
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Color Library &amp; Gallery</h3>
+            <p class="font-body text-body-md text-text-secondary mb-gutter-lg flex-1" data-design-text-token="body-md">Browse curated chromatic collections, ICC profiles, and community pigment recipes.</p>
+            <a href="#color-library" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-magenta-80 hover:text-pure-white transition-colors" data-design-text-token="label-md">
+              <span>Browse Collections</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE COLOR EXPERIENCE -->
+      <section id="interactive-studio" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="relative overflow-hidden rounded-xl bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-gutter-xl md:p-stage-gap shadow-[0_28px_72px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-cyan/55 to-transparent"></div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div>
+              <span class="font-label text-label-sm uppercase text-cyan block mb-gutter-sm" data-design-text-token="label-sm">LIVE SPECTRAL PREVIEW</span>
+              <h2 class="font-headline text-headline-lg text-pure-white" data-design-text-token="headline-lg">Interactive Color Experience</h2>
+            </div>
+            <a href="#final-cta" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary border border-electric-violet/50 shadow-[0_0_24px_rgba(139,92,246,0.35)] hover:bg-electric-violet transition-all duration-state-change w-fit">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Open Color Studio</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- Large Color Spectrum Visualization -->
+          <div class="mb-gutter-xl">
+            <div class="h-16 md:h-20 w-full rounded-lg border border-pure-white/15 shadow-[0_0_40px_rgba(139,92,246,0.2)]" style="background: linear-gradient(90deg, #090D18 0%, #2563EB 18%, #22D3EE 36%, #8B5CF6 56%, #EC4899 76%, #F97316 92%, #FBBF24 100%);"></div>
+            <div class="flex justify-between mt-gutter-sm font-mono text-mono-sm text-text-muted tabular-nums">
+              <span>380 nm</span>
+              <span>480 nm</span>
+              <span>550 nm</span>
+              <span>620 nm</span>
+              <span>740 nm</span>
+            </div>
+          </div>
+
+          <!-- Interactive Swatch Selector + Live Specimen Readout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-gutter-md">
+              <button type="button" data-swatch-hex="#22D3EE" data-swatch-name="Abyssal Cyan" data-swatch-oklch="OKLCH(0.80 0.14 206°)" data-swatch-nm="490 nm" class="swatch-btn group text-left p-gutter-md rounded-md bg-deep-black/75 border border-cyan/50 hover:border-cyan transition-all">
+                <span class="block h-12 rounded-sm mb-gutter-sm bg-cyan shadow-[0_0_16px_rgba(34,211,238,0.4)]"></span>
+                <span class="font-mono text-mono-sm text-pure-white block">#22D3EE</span>
+                <span class="font-label text-label-sm text-text-muted uppercase">Cyan</span>
+              </button>
+              <button type="button" data-swatch-hex="#8B5CF6" data-swatch-name="Electric Violet" data-swatch-oklch="OKLCH(0.62 0.24 293°)" data-swatch-nm="415 nm" class="swatch-btn group text-left p-gutter-md rounded-md bg-deep-black/75 border border-pure-white/10 hover:border-electric-violet transition-all">
+                <span class="block h-12 rounded-sm mb-gutter-sm bg-electric-violet shadow-[0_0_16px_rgba(139,92,246,0.4)]"></span>
+                <span class="font-mono text-mono-sm text-pure-white block">#8B5CF6</span>
+                <span class="font-label text-label-sm text-text-muted uppercase">Violet</span>
+              </button>
+              <button type="button" data-swatch-hex="#EC4899" data-swatch-name="Radiant Magenta" data-swatch-oklch="OKLCH(0.65 0.23 354°)" data-swatch-nm="618 nm" class="swatch-btn group text-left p-gutter-md rounded-md bg-deep-black/75 border border-pure-white/10 hover:border-magenta transition-all">
+                <span class="block h-12 rounded-sm mb-gutter-sm bg-magenta shadow-[0_0_16px_rgba(236,72,153,0.4)]"></span>
+                <span class="font-mono text-mono-sm text-pure-white block">#EC4899</span>
+                <span class="font-label text-label-sm text-text-muted uppercase">Magenta</span>
+              </button>
+              <button type="button" data-swatch-hex="#3B82F6" data-swatch-name="Cobalt Horizon" data-swatch-oklch="OKLCH(0.60 0.20 258°)" data-swatch-nm="458 nm" class="swatch-btn group text-left p-gutter-md rounded-md bg-deep-black/75 border border-pure-white/10 hover:border-cyan transition-all">
+                <span class="block h-12 rounded-sm mb-gutter-sm" style="background:#3B82F6;"></span>
+                <span class="font-mono text-mono-sm text-pure-white block">#3B82F6</span>
+                <span class="font-label text-label-sm text-text-muted uppercase">Cobalt</span>
+              </button>
+              <button type="button" data-swatch-hex="#F97316" data-swatch-name="Solaris Amber" data-swatch-oklch="OKLCH(0.70 0.19 47°)" data-swatch-nm="604 nm" class="swatch-btn group text-left p-gutter-md rounded-md bg-deep-black/75 border border-pure-white/10 hover:border-warning transition-all">
+                <span class="block h-12 rounded-sm mb-gutter-sm" style="background:#F97316;"></span>
+                <span class="font-mono text-mono-sm text-pure-white block">#F97316</span>
+                <span class="font-label text-label-sm text-text-muted uppercase">Solaris</span>
+              </button>
+            </div>
+
+            <!-- Active Specimen Inspector -->
+            <div class="lg:col-span-5 p-panel-pad rounded-lg bg-deep-black/80 border border-pure-white/12 flex items-center gap-gutter-lg">
+              <div id="active-swatch-orb" class="w-20 h-20 rounded-full shrink-0 border border-pure-white/25 shadow-[0_0_28px_rgba(34,211,238,0.45)]" style="background: radial-gradient(circle at 30% 26%, #FFFFFF 0%, #22D3EE 48%, #004E5A 100%);"></div>
+              <div class="min-w-0">
+                <span id="active-swatch-nm" class="font-mono text-mono-sm text-cyan block mb-gutter-xs" data-design-text-token="mono-sm">490 nm · D65</span>
+                <h3 id="active-swatch-name" class="font-headline text-title-lg text-pure-white" data-design-text-token="title-lg">Abyssal Cyan</h3>
+                <p id="active-swatch-hex" class="font-mono text-mono-md text-on-surface mt-gutter-xs tabular-nums" data-design-text-token="mono-md">#22D3EE</p>
+                <p id="active-swatch-oklch" class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">OKLCH(0.80 0.14 206°)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI COLOR GENERATOR PROMOTION -->
+      <section id="ai-generator" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-sm uppercase text-magenta-80" data-design-text-token="label-sm">NEURAL CHROMATIC SYNTHESIS</span>
+            <h2 class="font-headline text-headline-lg text-pure-white text-balance" data-design-text-token="headline-lg">
+              AI-Powered Palette Generation in <span class="font-editorial italic font-normal text-cyan">Seconds</span>
+            </h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+              Describe an atmosphere, material finish, or optical illuminant. Chromatica synthesizes balanced, WCAG-verified palettes ready for production.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="#color-library" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded text-on-primary shadow-[0_0_28px_rgba(139,92,246,0.35)] hover:brightness-110 transition-all duration-state-change" style="background: linear-gradient(135deg, #6D3BD7 0%, #B4136D 100%);">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Generate Colors</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Example Generated Palettes -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="p-panel-pad rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div class="flex items-center justify-between mb-gutter-md">
+                <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">Nebula Synthesis</span>
+                <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">AI · 4 Tones</span>
+              </div>
+              <div class="grid grid-cols-4 gap-gutter-xs h-20 rounded-md overflow-hidden mb-gutter-md">
+                <div style="background:#090D18;"></div>
+                <div style="background:#22D3EE;"></div>
+                <div style="background:#8B5CF6;"></div>
+                <div style="background:#EC4899;"></div>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">#090D18 · #22D3EE · #8B5CF6 · #EC4899</p>
+            </div>
+
+            <div class="p-panel-pad rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+              <div class="flex items-center justify-between mb-gutter-md">
+                <span class="font-headline text-title-md text-pure-white" data-design-text-token="title-md">Solaris Refraction</span>
+                <span class="font-mono text-mono-sm text-violet-80" data-design-text-token="mono-sm">AI · 4 Tones</span>
+              </div>
+              <div class="grid grid-cols-4 gap-gutter-xs h-20 rounded-md overflow-hidden mb-gutter-md">
+                <div style="background:#23005C;"></div>
+                <div style="background:#6D3BD7;"></div>
+                <div style="background:#EC4899;"></div>
+                <div style="background:#F97316;"></div>
+              </div>
+              <p class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">#23005C · #6D3BD7 · #EC4899 · #F97316</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. COLOR LIBRARY PREVIEW -->
+      <section id="color-library" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <span class="font-label text-label-sm uppercase text-cyan block mb-gutter-sm" data-design-text-token="label-sm">CURATED SPECIMENS</span>
+            <h2 class="font-headline text-headline-lg text-pure-white" data-design-text-token="headline-lg">Color Library Preview</h2>
+          </div>
+          <a href="#final-cta" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-surface-glass/70 backdrop-blur-xl text-on-surface border border-pure-white/15 hover:border-cyan/55 transition-all duration-state-change w-fit">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">View All Colors</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <!-- Collection 1 -->
+          <div class="p-panel-pad rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12">
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Spectral Lab 01</h3>
+            <p class="text-body-md text-text-secondary mb-gutter-lg" data-design-text-token="body-md">Luminous darkroom UI primaries</p>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-cyan"></div><span class="font-mono text-mono-sm text-on-surface">#22D3EE</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-electric-violet"></div><span class="font-mono text-mono-sm text-on-surface">#8B5CF6</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-magenta"></div><span class="font-mono text-mono-sm text-on-surface">#EC4899</span></div>
+            </div>
+          </div>
+
+          <!-- Collection 2 -->
+          <div class="p-panel-pad rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12">
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Obsidian Glass</h3>
+            <p class="text-body-md text-text-secondary mb-gutter-lg" data-design-text-token="body-md">Calibrated neutral &amp; navy tiers</p>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-deep-black border border-pure-white/15"></div><span class="font-mono text-mono-sm text-on-surface">#050505</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-dark-navy border border-pure-white/15"></div><span class="font-mono text-mono-sm text-on-surface">#090D18</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-surface-glass border border-pure-white/15"></div><span class="font-mono text-mono-sm text-on-surface">#171B27</span></div>
+            </div>
+          </div>
+
+          <!-- Collection 3 -->
+          <div class="p-panel-pad rounded-lg bg-surface-elevated/60 backdrop-blur-2xl border border-pure-white/12">
+            <h3 class="font-headline text-title-lg text-pure-white mb-gutter-xs" data-design-text-token="title-lg">Bioluminescent Tints</h3>
+            <p class="text-body-md text-text-secondary mb-gutter-lg" data-design-text-token="body-md">High-key pastel spectral accents</p>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-cyan-90"></div><span class="font-mono text-mono-sm text-on-surface">#A2EEFF</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-violet-80"></div><span class="font-mono text-mono-sm text-on-surface">#D0BCFF</span></div>
+              <div><div class="h-14 rounded-sm mb-gutter-xs bg-magenta-80"></div><span class="font-mono text-mono-sm text-on-surface">#FFB0CD</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CALL TO ACTION -->
+      <section id="final-cta" class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="relative overflow-hidden rounded-xl bg-surface-elevated/70 backdrop-blur-2xl border border-pure-white/15 px-gutter-xl py-stage-gap text-center shadow-[0_32px_80px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)]" style="background-image: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24), transparent 60%);">
+          <div class="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-cyan/60 to-transparent"></div>
+          <span class="font-label text-label-sm uppercase text-cyan block mb-gutter-md" data-design-text-token="label-sm">CHROMATICA STUDIO</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-pure-white max-w-3xl mx-auto mb-gutter-xl text-balance" data-design-text-token="display-lg">
+            Your Creative World Starts with <span class="font-editorial italic font-normal text-cyan">Color.</span>
+          </h2>
+          <a href="#interactive-studio" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary border border-electric-violet/50 shadow-[0_0_32px_rgba(139,92,246,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] hover:bg-electric-violet transition-all duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Creating</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="border-t border-outline-subtle bg-deep-black/90 backdrop-blur-xl mt-stage-gap">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-section py-stage-gap">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-subtle">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg viewBox="0 0 120 120" class="w-7 h-7 shrink-0" aria-hidden="true">
+                <g clip-path="url(#hdr-iris)">
+                  <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#hdr-b1)"></path>
+                  <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#hdr-b2)"></path>
+                  <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#hdr-b3)"></path>
+                  <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#hdr-b4)"></path>
+                  <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#hdr-b5)"></path>
+                  <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#hdr-b6)"></path>
+                </g>
+                <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#hdr-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+              </svg>
+              <span class="font-headline text-title-md tracking-wide"><span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span></span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary max-w-xs" data-design-text-token="body-md">
+              The Color Intelligence Studio. Optical color science, pigment physics, and AI palette synthesis.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-pure-white mb-gutter-xs" data-design-text-token="label-sm">Navigation</span>
+            <a href="#home" class="text-body-md text-text-secondary hover:text-cyan">Home</a>
+            <a href="#introduction" class="text-body-md text-text-secondary hover:text-cyan">Platform</a>
+            <a href="#interactive-studio" class="text-body-md text-text-secondary hover:text-cyan">Color Studio</a>
+            <a href="#color-library" class="text-body-md text-text-secondary hover:text-cyan">Color Library</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-pure-white mb-gutter-xs" data-design-text-token="label-sm">Studio Features</span>
+            <a href="#features" class="text-body-md text-text-secondary hover:text-cyan">Digital Mixing</a>
+            <a href="#features" class="text-body-md text-text-secondary hover:text-cyan">Pigment Mixing</a>
+            <a href="#ai-generator" class="text-body-md text-text-secondary hover:text-cyan">AI Color Generator</a>
+            <a href="#features" class="text-body-md text-text-secondary hover:text-cyan">AI Color Application</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-pure-white mb-gutter-xs" data-design-text-token="label-sm">About &amp; Contact</span>
+            <p class="text-body-md text-text-secondary">Chromatica Optical Research Lab</p>
+            <a href="mailto:studio@chromatica.io" class="font-mono text-mono-sm text-cyan hover:underline">studio@chromatica.io</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">© 2026 Chromatica — The Color Intelligence Studio. All rights reserved.</p>
+          <span class="font-mono text-mono-sm text-text-muted">D65 · OKLCH · Display P3</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      var swatchBtns = document.querySelectorAll('.swatch-btn');
+      var orb = document.getElementById('active-swatch-orb');
+      var nmEl = document.getElementById('active-swatch-nm');
+      var nameEl = document.getElementById('active-swatch-name');
+      var hexEl = document.getElementById('active-swatch-hex');
+      var oklchEl = document.getElementById('active-swatch-oklch');
+
+      swatchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var hex = btn.getAttribute('data-swatch-hex');
+          var name = btn.getAttribute('data-swatch-name');
+          var oklch = btn.getAttribute('data-swatch-oklch');
+          var nm = btn.getAttribute('data-swatch-nm');
+          if (orb) {
+            orb.style.background = 'radial-gradient(circle at 30% 26%, #FFFFFF 0%, ' + hex + ' 52%, #090D18 100%)';
+            orb.style.boxShadow = '0 0 28px ' + hex + '77';
+          }
+          if (nmEl) nmEl.textContent = nm + ' · D65';
+          if (nameEl) nameEl.textContent = name;
+          if (hexEl) hexEl.textContent = hex;
+          if (oklchEl) oklchEl.textContent = oklch;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

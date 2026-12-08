@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatica — Color Harmony &amp; 3D Color Explorer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72261bbc44f4716c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#050505',
+        'dark-navy': '#090D18',
+        'electric-violet': '#8B5CF6',
+        'cyan': '#22D3EE',
+        'magenta': '#EC4899',
+        'pure-white': '#FFFFFF',
+        'light-gray': '#F3F4F6',
+        'surface': '#050505',
+        'on-surface': '#F3F4F6',
+        'surface-elevated': '#090D18',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-glass': '#171B27',
+        'on-surface-glass': '#DFE2F2',
+        'surface-muted': '#2C303C',
+        'on-surface-muted': '#C3C6D6',
+        'primary': '#6D3BD7',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#8B5CF6',
+        'on-primary-glow': '#050505',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'tertiary': '#EC4899',
+        'on-tertiary': '#050505',
+        'outline': '#434653',
+        'outline-subtle': '#2C303C',
+        'text-secondary': '#A7ABBA',
+        'text-muted': '#8D909F',
+        'success': '#10B981',
+        'on-success': '#050505',
+        'warning': '#F59E0B',
+        'on-warning': '#050505',
+        'error': '#FF5449',
+        'on-error': '#050505',
+        'violet-10': '#23005C',
+        'violet-20': '#3C0091',
+        'violet-30': '#5516BE',
+        'violet-80': '#D0BCFF',
+        'violet-90': '#E9DDFF',
+        'cyan-10': '#001F25',
+        'cyan-20': '#00363E',
+        'cyan-80': '#2FD9F4',
+        'cyan-90': '#A2EEFF',
+        'magenta-10': '#3E0022',
+        'magenta-20': '#640039',
+        'magenta-80': '#FFB0CD',
+        'navy-10': '#171B27',
+        'navy-20': '#2C303C',
+        'navy-30': '#434653',
+        'navy-70': '#A7ABBA',
+        'navy-80': '#C3C6D6',
+        'navy-90': '#DFE2F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'panel-pad': '20px',
+        'section': '32px',
+        'stage-gap': '48px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'editorial': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'editorial-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'panel-enter': '260ms',
+        'panel-exit': '180ms',
+        'spectral-shift': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'spectral-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'spectral-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400..600;1,400..600&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 9999px; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 9999px; background: #FFFFFF; border: 2px solid #22D3EE; margin-top: -4px; box-shadow: 0 0 10px rgba(34,211,238,0.65); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet/30 selection:text-pure-white" style="background-image: radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.15), transparent 42%), radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 38%), radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.06), transparent 48%);">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- TOP NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-deep-black/80 backdrop-blur-2xl border-b border-pure-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../chromatica-home/ChromaticaHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="harm-b1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2563EB"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient>
+              <linearGradient id="harm-b2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"></stop><stop offset="100%" stop-color="#EC4899"></stop></linearGradient>
+              <linearGradient id="harm-b3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#EC4899"></stop><stop offset="100%" stop-color="#F97316"></stop></linearGradient>
+              <linearGradient id="harm-b4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F97316"></stop><stop offset="100%" stop-color="#FBBF24"></stop></linearGradient>
+              <linearGradient id="harm-b5" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#14B8A6"></stop><stop offset="100%" stop-color="#22D3EE"></stop></linearGradient>
+              <linearGradient id="harm-b6" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22D3EE"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient>
+              <radialGradient id="harm-hex" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="60%" stop-color="#E0F7FF"></stop><stop offset="100%" stop-color="#D0BCFF"></stop></radialGradient>
+              <clipPath id="harm-iris"><path d="M60,8 A52,52 0 1,1 59.99,8 Z M60,36 L79.5,47.5 L79.5,72.5 L60,84 L40.5,72.5 L40.5,47.5 Z" clip-rule="evenodd"></path></clipPath>
+            </defs>
+            <g clip-path="url(#harm-iris)">
+              <path d="M60,60 L22,12 A54,54 0 0,1 78,8 L68,42 Z" fill="url(#harm-b1)"></path>
+              <path d="M60,60 L78,8 A54,54 0 0,1 112,48 L76,52 Z" fill="url(#harm-b2)"></path>
+              <path d="M60,60 L112,48 A54,54 0 0,1 96,102 L72,72 Z" fill="url(#harm-b3)"></path>
+              <path d="M60,60 L96,102 A54,54 0 0,1 42,112 L52,76 Z" fill="url(#harm-b4)"></path>
+              <path d="M60,60 L42,112 A54,54 0 0,1 8,72 L44,68 Z" fill="url(#harm-b5)"></path>
+              <path d="M60,60 L8,72 A54,54 0 0,1 22,12 L48,46 Z" fill="url(#harm-b6)"></path>
+              <path d="M35,14 Q64,34 78,52" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M88,16 Q82,48 76,66" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M108,62 Q82,76 62,80" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M84,106 Q56,86 42,68" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M32,104 Q38,72 44,54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+              <path d="M12,58 Q38,44 58,40" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"></path>
+            </g>
+            <polygon points="60,39 78,49.5 78,70.5 60,81 42,70.5 42,49.5" fill="url(#harm-hex)" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linejoin="round"></polygon>
+          </svg>
+          <span class="font-headline text-title-md tracking-wide" data-design-text-token="title-md">
+            <span class="text-pure-white font-semibold">CHROMA</span><span class="text-cyan font-semibold">TICA</span>
+          </span>
+        </a>
+
+        <nav aria-label="Studio navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../chromatica-home/ChromaticaHome.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Home</a>
+          <a href="../digital-mixing-studio/DigitalMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Digital Mixing</a>
+          <a href="../pigment-mixing-studio/PigmentMixingStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Pigment Mixing</a>
+          <a href="../ai-color-generator/AIColorGenerator.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">AI Color Generator</a>
+          <a href="../ai-color-application/AIColorApplicationStudio.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">AI Color Application</a>
+          <a href="#color-harmony" class="font-body text-body-md text-cyan font-medium border-b-2 border-cyan pb-gutter-xs">Color Harmony</a>
+          <a href="../color-library/ColorLibraryGallery.html" class="font-body text-body-md text-text-secondary hover:text-pure-white transition-colors">Color Library</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-dashboard/AdminDashboard.html" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded bg-surface-glass/70 border border-pure-white/15 font-label text-label-sm uppercase text-text-secondary hover:text-cyan hover:border-cyan/50 transition-colors" title="Protected Admin Control Center">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+            <span>Admin</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-md py-gutter-xs rounded-full bg-surface-glass/75 border border-pure-white/12">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</span>
+            <span class="hidden sm:inline font-body text-body-md text-pure-white">Elena V.</span>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface-glass/75 border border-pure-white/15 text-pure-white">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg md:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- HERO / STUDIO HEADER -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 px-panel-pad py-gutter-md shadow-[0_18px_45px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)]">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-cyan">CHROMATIC SCIENCE &amp; GEOMETRY</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-electric-violet/20 border border-electric-violet/35 font-mono text-mono-sm text-violet-80">Interactive UI Prototype · Simulated 3D View</span>
+          </div>
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-pure-white text-balance" data-design-text-token="headline-lg">
+            Color Harmony &amp; <span class="font-editorial italic font-normal text-cyan">3D Color Explorer</span>
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="random-color-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-glass border border-pure-white/15 text-pure-white hover:border-cyan transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-cyan" aria-hidden="true">shuffle</span>
+            <span class="font-label text-label-sm uppercase">Random Discovery</span>
+          </button>
+          <button id="save-exploration-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-primary shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:brightness-110 transition-all" style="background: linear-gradient(135deg, #6D3BD7 0%, #B4136D 100%);">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bookmark_add</span>
+            <span class="font-label text-label-sm uppercase">Save Harmony</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TOP LABORATORY GRID: HARMONY WHEEL + 3D EXPLORER + COLOR DETAIL -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- LEFT: COLOR HARMONY WORKSPACE & HARMONY GENERATOR -->
+        <div class="lg:col-span-5 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md uppercase text-pure-white">Color Harmony Wheel</span>
+            <span class="font-mono text-mono-sm text-cyan">Primary · Secondary · Tertiary</span>
+          </div>
+
+          <!-- Interactive Color Wheel -->
+          <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Outer Conic Spectral Ring -->
+            <div class="w-full h-full rounded-full p-3 shadow-[0_0_40px_rgba(139,92,246,0.22)]" style="background: conic-gradient(from 0deg, #EC4899, #F97316, #FBBF24, #10B981, #22D3EE, #3B82F6, #8B5CF6, #EC4899);">
+              <!-- Inner Darkroom Mask -->
+              <div class="w-full h-full rounded-full bg-deep-black/90 border border-pure-white/15 relative flex items-center justify-center">
+                <!-- SVG Harmony Geometry Lines & Selectable Nodes -->
+                <svg id="harmony-svg" viewBox="0 0 240 240" class="w-full h-full" aria-label="Interactive color harmony geometry">
+                  <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3 4"></circle>
+                  <circle cx="120" cy="120" r="64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"></circle>
+                  <!-- Dynamic Harmony Polygon / Lines -->
+                  <polygon id="harmony-shape" points="120,24 203,168 37,168" fill="rgba(139,92,246,0.12)" stroke="#22D3EE" stroke-width="1.8"></polygon>
+                  <!-- Harmony Node Markers -->
+                  <g id="harmony-nodes">
+                    <circle cx="120" cy="24" r="9" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                    <circle cx="203" cy="168" r="8" fill="#22D3EE" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <circle cx="37" cy="168" r="8" fill="#EC4899" stroke="#FFFFFF" stroke-width="2"></circle>
+                  </g>
+                </svg>
+
+                <!-- Central Selected-Color Indicator -->
+                <div class="absolute w-20 h-20 rounded-full border-2 border-pure-white/30 shadow-[0_0_24px_rgba(139,92,246,0.45)] flex flex-col items-center justify-center text-center" id="wheel-center-swatch" style="background: radial-gradient(circle at 35% 30%, #6D3BD7, #3C0091 65%, #23005C);">
+                  <span class="font-mono text-mono-sm text-pure-white font-semibold" id="wheel-center-hex">#8B5CF6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hue, Saturation, Brightness Sliders -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm uppercase text-text-secondary">
+                <span>Hue</span><span class="font-mono text-mono-sm text-cyan tabular-nums">258°</span>
+              </div>
+              <input id="hue-slider" type="range" min="0" max="360" value="258" style="background: linear-gradient(90deg, #EC4899, #F59E0B, #10B981, #22D3EE, #8B5CF6, #EC4899); border-radius: 9999px; height: 6px;">
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm uppercase text-text-secondary">
+                <span>Saturation</span><span class="font-mono text-mono-sm text-pure-white tabular-nums">90%</span>
+              </div>
+              <input type="range" min="0" max="100" value="90" style="background: linear-gradient(90deg, #434653, #8B5CF6); border-radius: 9999px; height: 6px;">
+            </label>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm uppercase text-text-secondary">
+                <span>Brightness</span><span class="font-mono text-mono-sm text-pure-white tabular-nums">66%</span>
+              </div>
+              <input type="range" min="0" max="100" value="66" style="background: linear-gradient(90deg, #050505, #FFFFFF); border-radius: 9999px; height: 6px;">
+            </label>
+          </div>
+
+          <!-- HARMONY GENERATOR MODES -->
+          <div class="pt-gutter-md border-t border-pure-white/10 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Harmony Generator Mode</span>
+            <div class="flex flex-wrap gap-gutter-xs" id="harmony-mode-list">
+              <button type="button" data-mode="Complementary" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Complementary</button>
+              <button type="button" data-mode="Analogous" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Analogous</button>
+              <button type="button" data-mode="Triadic" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-primary text-on-primary border border-electric-violet font-label text-label-sm uppercase">Triadic</button>
+              <button type="button" data-mode="Split Complementary" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Split Complementary</button>
+              <button type="button" data-mode="Tetradic" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Tetradic</button>
+              <button type="button" data-mode="Square" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Square</button>
+              <button type="button" data-mode="Monochromatic" class="harm-btn px-gutter-sm py-1.5 rounded-sm bg-surface-glass border border-pure-white/10 text-text-secondary hover:text-pure-white font-label text-label-sm uppercase">Monochromatic</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: 3D COLOR EXPLORER -->
+        <div class="lg:col-span-4 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-pure-white">3D Color Explorer</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-cyan/15 border border-cyan/35 font-mono text-mono-sm text-cyan">3D Sphere Preview</span>
+          </div>
+
+          <!-- 3D Visualization Stage -->
+          <div class="relative rounded-lg overflow-hidden border border-pure-white/15 bg-deep-black aspect-[4/3] group">
+            <img id="sphere-3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAigaUQGDOvxw1g2p4e78bJzdDKmN4iQGFQ3LAxYw06z8iF75C6B7-eCeU-eF6GG3AVnG83jg9cltJPRQDeLVQG0hHACMT889EvavfwjdopUVQszUJ9MOMDcRGWeZ7I7fl064ZRbr_1gtYO1eAkk537sPkpXxYpFi6uQ_dEDM2gbMoSgnaeTJZevO6rjK7skRQXA2fvTLqsqBuguR6Gg6d3eyd0776KbA7wH4P2W47ikp9KSQXbQT6Fkg" alt="3D scientific color sphere with floating chromatic particles" class="w-full h-full object-cover transition-transform duration-spectral-shift" data-stitch-original-src="4f33b1ceabe7a4c3===../../images/color_sphere_3d.jpg">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep-black/80 via-transparent to-deep-black/30"></div>
+
+            <!-- 3D Axis & Coordinate HUD -->
+            <div class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-1 rounded bg-deep-black/80 backdrop-blur-md border border-pure-white/15 font-mono text-mono-sm text-cyan tabular-nums">
+              X: 258° · Y: 90% · Z: 66%
+            </div>
+            <div class="absolute bottom-gutter-sm inset-x-gutter-sm flex items-center justify-between gap-gutter-xs">
+              <span class="px-gutter-sm py-1 rounded bg-deep-black/80 backdrop-blur-md border border-pure-white/15 font-label text-label-sm uppercase text-pure-white">Simulated 3D Spectrum</span>
+              <div class="flex items-center gap-1">
+                <button type="button" id="orbit-left-btn" aria-label="Rotate 3D sphere left" class="p-1.5 rounded bg-deep-black/80 border border-pure-white/15 text-pure-white hover:border-cyan">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">3d_rotation</span>
+                </button>
+                <button type="button" id="zoom-3d-in" aria-label="Zoom in 3D view" class="p-1.5 rounded bg-deep-black/80 border border-pure-white/15 text-pure-white hover:border-cyan">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+                </button>
+                <button type="button" id="zoom-3d-out" aria-label="Zoom out 3D view" class="p-1.5 rounded bg-deep-black/80 border border-pure-white/15 text-pure-white hover:border-cyan">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out</span>
+                </button>
+                <button type="button" id="pan-3d-btn" aria-label="Pan 3D view" class="p-1.5 rounded bg-deep-black/80 border border-pure-white/15 text-pure-white hover:border-cyan">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pan_tool</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Dimension Controls -->
+          <div class="rounded-md bg-surface-glass/55 border border-pure-white/10 p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-text-secondary">Spatial Color Axes</span>
+              <span class="font-mono text-mono-sm text-text-muted">WebGL required for live 3D</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs text-center">
+              <div class="p-gutter-xs rounded bg-deep-black/70 border border-pure-white/10">
+                <span class="block font-label text-label-sm uppercase text-text-muted">Azimuth</span>
+                <span class="font-mono text-mono-sm text-cyan tabular-nums">258.4°</span>
+              </div>
+              <div class="p-gutter-xs rounded bg-deep-black/70 border border-pure-white/10">
+                <span class="block font-label text-label-sm uppercase text-text-muted">Radius</span>
+                <span class="font-mono text-mono-sm text-pure-white tabular-nums">0.90</span>
+              </div>
+              <div class="p-gutter-xs rounded bg-deep-black/70 border border-pure-white/10">
+                <span class="block font-label text-label-sm uppercase text-text-muted">Elevation</span>
+                <span class="font-mono text-mono-sm text-pure-white tabular-nums">+0.66</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: COLOR DETAIL PANEL -->
+        <div class="lg:col-span-3 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">Color Detail Panel</span>
+
+          <!-- Selected Color Preview -->
+          <div class="rounded-md p-gutter-md border border-pure-white/15 flex items-center justify-between" style="background: linear-gradient(135deg, #23005C 0%, #6D3BD7 65%, #8B5CF6 100%);">
+            <div>
+              <span class="font-label text-label-sm uppercase text-violet-90 block">Electric Violet</span>
+              <span id="detail-hex" class="font-mono text-mono-md text-pure-white font-semibold tabular-nums">#8B5CF6</span>
+            </div>
+            <button type="button" class="copy-hex-btn px-gutter-sm py-1 rounded bg-deep-black/75 border border-pure-white/20 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Copy</button>
+          </div>
+
+          <!-- Color Coordinates -->
+          <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm tabular-nums">
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">RGB</span>
+              <span class="text-pure-white">139, 92, 246</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">HSL</span>
+              <span class="text-pure-white">258°, 90%, 66%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">CMYK</span>
+              <span class="text-pure-white">43, 63, 0, 4</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">Temp</span>
+              <span class="text-cyan">Cool · 7400K</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">Brightness</span>
+              <span class="text-pure-white">66%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-glass/60 border border-pure-white/10">
+              <span class="block font-label text-label-sm uppercase text-text-muted">Saturation</span>
+              <span class="text-pure-white">90%</span>
+            </div>
+          </div>
+
+          <!-- Complementary & Similar Colors -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Complementary Colors</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs p-1.5 rounded bg-surface-glass/50 border border-pure-white/10">
+                <span class="w-5 h-5 rounded shrink-0" style="background-color: #BDF65C;"></span>
+                <span class="font-mono text-mono-sm text-pure-white">#BDF65C</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs p-1.5 rounded bg-surface-glass/50 border border-pure-white/10">
+                <span class="w-5 h-5 rounded shrink-0" style="background-color: #22D3EE;"></span>
+                <span class="font-mono text-mono-sm text-pure-white">#22D3EE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-text-secondary">Similar Colors</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <span class="h-6 rounded border border-pure-white/15" style="background-color: #6D3BD7;" title="#6D3BD7"></span>
+              <span class="h-6 rounded border border-pure-white/15" style="background-color: #A78BFA;" title="#A78BFA"></span>
+              <span class="h-6 rounded border border-pure-white/15" style="background-color: #7C3AED;" title="#7C3AED"></span>
+              <span class="h-6 rounded border border-pure-white/15" style="background-color: #C084FC;" title="#C084FC"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PALETTE COMPOSITION & COLOR ACCESSIBILITY -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Palette Composition -->
+        <div class="lg:col-span-7 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-md uppercase text-pure-white block">Palette Composition</span>
+              <span id="active-harmony-label" class="font-mono text-mono-sm text-cyan">Triadic Harmony · 4 Roles</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="proto-btn px-gutter-sm py-1.5 rounded bg-surface-glass border border-pure-white/15 font-label text-label-sm uppercase text-pure-white hover:border-cyan">Save Palette</button>
+              <button type="button" class="proto-btn px-gutter-sm py-1.5 rounded bg-cyan/15 border border-cyan/40 font-label text-label-sm uppercase text-cyan">Export Palette</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" id="palette-swatches">
+            <div class="rounded-md overflow-hidden bg-surface-glass/60 border border-pure-white/12 flex flex-col">
+              <div class="h-24" style="background-color: #8B5CF6;"></div>
+              <div class="p-gutter-sm flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-cyan">Primary</span>
+                <span class="font-title text-title-md text-pure-white">Electric Violet</span>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-text-secondary">#8B5CF6</span>
+                  <button type="button" class="copy-hex-btn text-text-secondary hover:text-pure-white" aria-label="Copy #8B5CF6">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-md overflow-hidden bg-surface-glass/60 border border-pure-white/12 flex flex-col">
+              <div class="h-24" style="background-color: #22D3EE;"></div>
+              <div class="p-gutter-sm flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-cyan">Accent</span>
+                <span class="font-title text-title-md text-pure-white">Spectral Cyan</span>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-text-secondary">#22D3EE</span>
+                  <button type="button" class="copy-hex-btn text-text-secondary hover:text-pure-white" aria-label="Copy #22D3EE">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-md overflow-hidden bg-surface-glass/60 border border-pure-white/12 flex flex-col">
+              <div class="h-24" style="background-color: #EC4899;"></div>
+              <div class="p-gutter-sm flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-cyan">Highlight</span>
+                <span class="font-title text-title-md text-pure-white">Laser Magenta</span>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-text-secondary">#EC4899</span>
+                  <button type="button" class="copy-hex-btn text-text-secondary hover:text-pure-white" aria-label="Copy #EC4899">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-md overflow-hidden bg-surface-glass/60 border border-pure-white/12 flex flex-col">
+              <div class="h-24" style="background-color: #090D18;"></div>
+              <div class="p-gutter-sm flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-cyan">Surface</span>
+                <span class="font-title text-title-md text-pure-white">Obsidian Navy</span>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-text-secondary">#090D18</span>
+                  <button type="button" class="copy-hex-btn text-text-secondary hover:text-pure-white" aria-label="Copy #090D18">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Color Accessibility -->
+        <div class="lg:col-span-5 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md uppercase text-pure-white">Color Accessibility (WCAG)</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-success/20 border border-success/40 font-mono text-mono-sm text-success tabular-nums">7.42:1 AAA</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm flex-1">
+            <!-- Dark Background Preview -->
+            <div class="rounded-md p-gutter-md bg-deep-black border border-pure-white/15 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-cyan">Dark Surface</span>
+                <p class="font-title text-title-md text-pure-white mt-1">Chromatic Specimen</p>
+                <p class="font-body text-body-md text-light-gray">High-legibility darkroom contrast.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-pure-white/10">
+                <span class="font-mono text-mono-sm text-success tabular-nums">18.4:1</span>
+                <span class="font-label text-label-sm uppercase text-success">AAA Pass</span>
+              </div>
+            </div>
+
+            <!-- Light Background Preview -->
+            <div class="rounded-md p-gutter-md bg-light-gray border border-pure-white/20 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-violet-20">Light Surface</span>
+                <p class="font-title text-title-md text-deep-black mt-1">Chromatic Specimen</p>
+                <p class="font-body text-body-md text-dark-navy">Editorial print contrast check.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-deep-black/15">
+                <span class="font-mono text-mono-sm text-violet-20 tabular-nums">5.12:1</span>
+                <span class="font-label text-label-sm uppercase text-violet-20">AA Pass</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOR EXPLORATION TOOLS & SAVED EXPLORATIONS -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Color Exploration Tools -->
+        <div class="lg:col-span-8 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">Color Exploration Tools</span>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Gradient Generator -->
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-cyan">Gradient Generator</span>
+                <span class="font-mono text-mono-sm text-text-muted">135° Linear</span>
+              </div>
+              <div class="h-10 rounded border border-pure-white/15" style="background: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 55%, #EC4899 100%);"></div>
+            </div>
+
+            <!-- Tint & Shade Explorer -->
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-cyan">Tint &amp; Shade Explorer</span>
+                <span class="font-mono text-mono-sm text-text-muted">5-Step Ramp</span>
+              </div>
+              <div class="grid grid-cols-5 h-10 rounded overflow-hidden border border-pure-white/15">
+                <span style="background-color: #E9DDFF;"></span>
+                <span style="background-color: #D0BCFF;"></span>
+                <span style="background-color: #8B5CF6;"></span>
+                <span style="background-color: #5516BE;"></span>
+                <span style="background-color: #23005C;"></span>
+              </div>
+            </div>
+
+            <!-- Temperature Comparison -->
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">Temperature Comparison</span>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <div class="p-gutter-xs rounded bg-deep-black/70 border border-pure-white/10 flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #F97316;"></span>
+                  <span class="font-mono text-mono-sm text-pure-white">Warm 3200K</span>
+                </div>
+                <div class="p-gutter-xs rounded bg-deep-black/70 border border-pure-white/10 flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 rounded-full shrink-0" style="background-color: #22D3EE;"></span>
+                  <span class="font-mono text-mono-sm text-pure-white">Cool 7400K</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Color Relationship & Comparison -->
+            <div class="p-gutter-md rounded-md bg-surface-glass/55 border border-pure-white/10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-cyan">Relationship &amp; Comparison</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-md text-pure-white">Delta-E Distance</span>
+                <span class="font-mono text-mono-sm text-cyan tabular-nums">ΔE 14.2 · Distinct</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Explorations -->
+        <div class="lg:col-span-4 rounded-lg bg-surface-elevated/65 backdrop-blur-2xl border border-pure-white/12 p-panel-pad shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase text-pure-white">Saved Explorations</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-sm rounded-md bg-surface-glass/55 border border-pure-white/10 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-title text-title-md text-pure-white">Abyssal Triadic</p>
+                <p class="font-mono text-mono-sm text-text-muted">Triadic · Favorite</p>
+              </div>
+              <div class="flex -space-x-1">
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #8B5CF6;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #22D3EE;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #EC4899;"></span>
+              </div>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-surface-glass/55 border border-pure-white/10 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-title text-title-md text-pure-white">Solaris Split</p>
+                <p class="font-mono text-mono-sm text-text-muted">Split Comp · Recent</p>
+              </div>
+              <div class="flex -space-x-1">
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #F59E0B;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #3B82F6;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #8B5CF6;"></span>
+              </div>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-surface-glass/55 border border-pure-white/10 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-title text-title-md text-pure-white">Obsidian Mono</p>
+                <p class="font-mono text-mono-sm text-text-muted">Monochromatic · Saved</p>
+              </div>
+              <div class="flex -space-x-1">
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #D0BCFF;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #6D3BD7;"></span>
+                <span class="w-5 h-5 rounded-full border border-deep-black" style="background-color: #23005C;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="harm-toast" class="fixed bottom-gutter-lg right-gutter-lg z-50 hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-deep-black/90 backdrop-blur-xl border border-cyan/50 shadow-[0_12px_32px_rgba(0,0,0,0.8)]">
+      <span class="material-symbols-outlined text-cyan text-[18px]" aria-hidden="true">info</span>
+      <span id="harm-toast-text" class="font-body text-body-md text-pure-white">Harmony mode updated.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var shape = document.getElementById('harmony-shape');
+      var label = document.getElementById('active-harmony-label');
+      var toast = document.getElementById('harm-toast');
+      var toastText = document.getElementById('harm-toast-text');
+      var img3d = document.getElementById('sphere-3d-img');
+      var scale3d = 1;
+
+      var modePolygons = {
+        'Complementary': '120,24 120,216',
+        'Analogous': '72,38 120,24 168,38',
+        'Triadic': '120,24 203,168 37,168',
+        'Split Complementary': '120,24 176,196 64,196',
+        'Tetradic': '68,38 172,38 172,202 68,202',
+        'Square': '120,24 216,120 120,216 24,120',
+        'Monochromatic': '120,24 120,74 120,120'
+      };
+
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__harmTimer);
+        window.__harmTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      }
+
+      document.querySelectorAll('.harm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.harm-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary', 'border-electric-violet');
+            b.classList.add('bg-surface-glass', 'text-text-secondary', 'border-pure-white/10');
+          });
+          btn.classList.remove('bg-surface-glass', 'text-text-secondary', 'border-pure-white/10');
+          btn.classList.add('bg-primary', 'text-on-primary', 'border-electric-violet');
+          var mode = btn.getAttribute('data-mode') || 'Triadic';
+          if (shape && modePolygons[mode]) shape.setAttribute('points', modePolygons[mode]);
+          if (label) label.textContent = mode + ' Harmony · 4 Roles';
+          showToast('Switched harmony geometry to ' + mode + '.');
+        });
+      });
+
+      var zoomIn = document.getElementById('zoom-3d-in');
+      var zoomOut = document.getElementById('zoom-3d-out');
+      if (zoomIn && img3d) {
+        zoomIn.addEventListener('click', function () {
+          scale3d = Math.min(1.3, scale3d + 0.1);
+          img3d.style.transform = 'scale(' + scale3d.toFixed(2) + ')';
+        });
+      }
+      if (zoomOut && img3d) {
+        zoomOut.addEventListener('click', function () {
+          scale3d = Math.max(1, scale3d - 0.1);
+          img3d.style.transform = 'scale(' + scale3d.toFixed(2) + ')';
+        });
+      }
+
+      var randBtn = document.getElementById('random-color-btn');
+      if (randBtn) {
+        randBtn.addEventListener('click', function () {
+          var samples = ['#22D3EE', '#EC4899', '#8B5CF6', '#3B82F6', '#F59E0B'];
+          var pick = samples[Math.floor(Math.random() * samples.length)];
+          var hexEl = document.getElementById('wheel-center-hex');
+          var detEl = document.getElementById('detail-hex');
+          if (hexEl) hexEl.textContent = pick;
+          if (detEl) detEl.textContent = pick;
+          showToast('Discovered specimen ' + pick + ' (UI prototype).');
+        });
+      }
+
+      document.querySelectorAll('.copy-hex-btn, .proto-btn, #save-exploration-btn').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showToast('UI prototype action triggered.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
